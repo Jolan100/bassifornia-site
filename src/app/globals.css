@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/*
+ * Charte BASSIFORNIA
+ * Couleur principale : Blue Atoll Pure #00B1D2 (RVB 0,177,210).
+ * Les nuances plus foncées servent au texte et aux boutons : le bleu pur
+ * sur fond blanc n'a pas assez de contraste pour du texte courant.
+ */
+@theme inline {
+  --color-atoll-50: #e6f8fb;
+  --color-atoll-100: #c6eef6;
+  --color-atoll-200: #8fdcec;
+  --color-atoll-300: #4fc8e1;
+  --color-atoll: #00b1d2;
+  --color-atoll-600: #008fab;
+  --color-atoll-700: #00748b;
+  --color-atoll-800: #0a5466;
+  --color-atoll-900: #073b49;
+  --color-atoll-950: #042631;
+
+  --font-sans: var(--font-texte);
+  --font-titre: var(--font-titre-local, var(--font-titre-secours));
+  --font-deco: var(--font-damion);
+}
+
+:root {
+  --background: #f7fbfc;
+  --foreground: #0b2530;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titre);
+  letter-spacing: 0.01em;
+}
