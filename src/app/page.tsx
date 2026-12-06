@@ -7,7 +7,7 @@ export default function Accueil() {
   return (
     <>
       {/* Bandeau d'accueil */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-atoll via-atoll-600 to-atoll-800 text-white">
+      <section className="relative overflow-hidden bg-atoll text-atoll-950">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-12 text-center sm:py-16 md:flex-row md:text-left">
           <Image
             src="/logo-bassifornia.jpg"
@@ -20,17 +20,17 @@ export default function Accueil() {
           <div>
             <h1 className="text-5xl sm:text-6xl">BASSIFORNIA</h1>
             {/* Slogan provisoire, à remplacer par le vrai slogan. */}
-            <p className="mt-2 font-deco text-3xl text-atoll-50 sm:text-4xl">Ton slogan ici</p>
+            <p className="mt-2 font-deco text-3xl text-atoll-950 sm:text-4xl">Ton slogan ici</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
               <Link
                 href="/presentation"
-                className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-atoll-800 hover:bg-atoll-50"
+                className="rounded-full bg-atoll-950 px-5 py-3 text-sm font-semibold text-white hover:bg-atoll-900"
               >
                 Découvrir la liste
               </Link>
               <Link
                 href="/defis"
-                className="rounded-full border-2 border-white px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                className="rounded-full border-2 border-atoll-950 px-5 py-3 text-sm font-semibold text-atoll-950 hover:bg-white/20"
               >
                 Voir les défis
               </Link>

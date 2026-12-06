@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Damion, Inter, Lilita_One } from "next/font/google";
+import { Bebas_Neue, Damion, Inter } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -8,8 +8,8 @@ import "./globals.css";
 const texte = Inter({ variable: "--font-texte", subsets: ["latin"] });
 
 // Titres : la charte demande LT Blindfold (police commerciale, fichier + licence web
-// à fournir). En attendant, Lilita One sert de police de secours.
-const titreSecours = Lilita_One({
+// à fournir). En attendant, Bebas Neue sert de police de secours.
+const titreSecours = Bebas_Neue({
   variable: "--font-titre-secours",
   weight: "400",
   subsets: ["latin"],

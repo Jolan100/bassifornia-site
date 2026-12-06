@@ -29,7 +29,7 @@ export function SiteHeader() {
             className="h-10 w-10 rounded-full object-cover"
             priority
           />
-          <span className="font-titre text-xl tracking-wide text-atoll-800">BASSIFORNIA</span>
+          <span className="font-titre text-2xl tracking-wide text-atoll-800">BASSIFORNIA</span>
         </Link>
 
         {/* Navigation ordinateur */}

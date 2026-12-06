@@ -26,8 +26,8 @@ Autres commandes : `npm run build` (vérifie que le site compile), `npm run lint
 
 ## Charte graphique
 
-- Bleu principal **Blue Atoll Pure `#00B1D2`** (`bg-atoll`, `text-atoll`). Des nuances plus foncées (`atoll-700`, `atoll-900`) servent au texte et aux boutons, car le bleu pur sur blanc n'est pas assez contrasté pour être lu facilement.
-- Titres : **LT Blindfold** est une police commerciale. En attendant son fichier et une licence web, on utilise **Lilita One** (Google Fonts). Pour la brancher : déposer le fichier `.woff2` dans `src/fonts/` et le charger avec `next/font/local` dans `src/app/layout.tsx` sous la variable `--font-titre-local`.
+- Bleu principal **Blue Atoll Pure `#00B1D2`** (`bg-atoll`, `text-atoll`). Des nuances plus foncées (`atoll-700`, `atoll-900`) servent au texte et aux boutons, car le bleu pur n'est pas assez contrasté avec le blanc : sur fond bleu, on écrit en bleu très foncé.
+- Titres : **LT Blindfold** est une police commerciale. En attendant son fichier et une licence web, on utilise **Bebas Neue** (Google Fonts). Pour la brancher : déposer le fichier `.woff2` dans `src/fonts/` et le charger avec `next/font/local` dans `src/app/layout.tsx` sous la variable `--font-titre-local`.
 - **Damion** (police manuscrite) est réservée au décoratif (slogan, accroches) : elle est trop peu lisible pour du texte courant. Le texte courant est en **Inter**.
 
 ## Prochaines étapes

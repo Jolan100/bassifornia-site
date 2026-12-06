@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 /** En-tête commun des pages intérieures. */
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
   return (
-    <section className="bg-gradient-to-b from-atoll to-atoll-600 text-white">
+    <section className="bg-atoll text-atoll-950">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
         <h1 className="text-4xl sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-3 max-w-2xl text-base text-white/95 sm:text-lg">{intro}</p>}
+        {intro && <p className="mt-3 max-w-2xl text-base text-atoll-950/90 sm:text-lg">{intro}</p>}
       </div>
     </section>
   );
