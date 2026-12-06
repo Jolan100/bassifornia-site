@@ -22,12 +22,12 @@ Autres commandes : `npm run build` (vérifie que le site compile), `npm run lint
 | `src/lib/navigation.ts` | La liste des rubriques du menu. |
 | `src/data/demo.ts` | **Contenu de démo** (marqué d'un badge sur le site). Il sera remplacé par la base de données. |
 | `src/app/globals.css` | Couleurs de la charte et polices. |
-| `public/` | Images (logo provisoire extrait de la charte, basse résolution). |
+| `public/` | Images (logo HD). L'icône d'onglet est `src/app/icon.png`. |
 
 ## Charte graphique
 
 - Bleu principal **Blue Atoll Pure `#00B1D2`** (`bg-atoll`, `text-atoll`). Des nuances plus foncées (`atoll-700`, `atoll-900`) servent au texte et aux boutons, car le bleu pur n'est pas assez contrasté avec le blanc : sur fond bleu, on écrit en bleu très foncé.
-- Titres : **LT Blindfold** est une police commerciale. En attendant son fichier et une licence web, on utilise **Bebas Neue** (Google Fonts). Pour la brancher : déposer le fichier `.woff2` dans `src/fonts/` et le charger avec `next/font/local` dans `src/app/layout.tsx` sous la variable `--font-titre-local`.
+- Titres : **LT Blindfold** (LyonsType, licence libre SIL OFL 1.1, voir `src/fonts/LTBlindfold-OFL.txt`), chargée depuis `src/fonts/`. **Bebas Neue** sert de police de secours.
 - **Damion** (police manuscrite) est réservée au décoratif (slogan, accroches) : elle est trop peu lisible pour du texte courant. Le texte courant est en **Inter**.
 
 ## Prochaines étapes

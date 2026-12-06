@@ -10,11 +10,11 @@ export default function Accueil() {
       <section className="relative overflow-hidden bg-atoll text-atoll-950">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-12 text-center sm:py-16 md:flex-row md:text-left">
           <Image
-            src="/logo-bassifornia.jpg"
+            src="/logo-bassifornia.png"
             alt="Logo BASSIFORNIA : un van dans une boussole"
             width={220}
             height={220}
-            className="h-44 w-44 rounded-full object-cover shadow-xl ring-4 ring-white/70 sm:h-56 sm:w-56"
+            className="h-44 w-44 rounded-full bg-white p-1.5 shadow-xl sm:h-56 sm:w-56"
             priority
           />
           <div>

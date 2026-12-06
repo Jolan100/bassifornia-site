@@ -22,11 +22,11 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-2" aria-label="Accueil BASSIFORNIA">
           <Image
-            src="/logo-bassifornia.jpg"
+            src="/logo-bassifornia.png"
             alt=""
             width={40}
             height={40}
-            className="h-10 w-10 rounded-full object-cover"
+            className="h-10 w-10"
             priority
           />
           <span className="font-titre text-2xl tracking-wide text-atoll-800">BASSIFORNIA</span>
