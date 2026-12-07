@@ -40,7 +40,7 @@ export function Section({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white p-5 ${className}`}>{children}</div>;
+  return <div className={`carte rounded-2xl p-5 ${className}`}>{children}</div>;
 }
 
 /**

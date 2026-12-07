@@ -47,6 +47,14 @@ body {
   color: var(--color-nuit);
 }
 
+/* Cadre de contenu posé sur le fond bleu : dégradé blanc bleuté → bleu clair,
+   fin liseré blanc et ombre douce, plus doux que du blanc pur (déc. 2026). */
+@utility carte {
+  background: linear-gradient(160deg, #eaf9fc 0%, #c8edf5 100%);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: 0 4px 16px rgb(11 42 60 / 0.1);
+}
+
 h1,
 h2,
 h3 {
