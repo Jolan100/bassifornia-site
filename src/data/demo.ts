@@ -4,42 +4,38 @@
  * depuis l'administration. Ne jamais les laisser en production.
  */
 
-export type Evenement = { heure: string; titre: string; lieu?: string };
+export type Evenement = { heure: string; titre: string; lieu?: string; enCours?: boolean };
 export const programmeDuJour: Evenement[] = [
-  { heure: "08:00", titre: "Petit-déj offert", lieu: "Hall principal" },
-  { heure: "12:15", titre: "Repas du midi", lieu: "Parvis" },
-  { heure: "16:30", titre: "Goûter + défi surprise", lieu: "Foyer" },
-  { heure: "20:00", titre: "Soirée road trip", lieu: "À confirmer" },
+  { heure: "07:30", titre: "Petit-déj", lieu: "MIA 1 et 2 et hall de l'INSA" },
+  { heure: "12:15", titre: "Repas et bingo", lieu: "Grand hall" },
+  { heure: "16:00", titre: "Goûter et animation", lieu: "Grand hall", enCours: true },
+  { heure: "21:00", titre: "Soirée pool party", lieu: "Studio du Rhin" },
 ];
 
-export type Repas = { moment: string; plat: string };
+export type MomentRepas = "petit-dej" | "midi" | "gouter";
+export type Repas = { moment: MomentRepas; libelle: string; plat: string };
 export const menuDuJour: Repas[] = [
-  { moment: "Petit-déjeuner", plat: "Pancakes et jus d'orange" },
-  { moment: "Repas", plat: "Burgers maison" },
-  { moment: "Goûter", plat: "Cookies" },
+  { moment: "petit-dej", libelle: "Petit-déjeuner MIA 1 et 2", plat: "Brioche, cookies & jus d'orange" },
+  { moment: "midi", libelle: "Midi", plat: "Hot Dog, milkshake" },
+  { moment: "gouter", libelle: "Goûter", plat: "Brookie & rose des sables" },
 ];
 
 export type Goodie = { nom: string; prix?: string };
-export const goodies: Goodie[] = [
-  { nom: "T-shirt", prix: "12 €" },
-  { nom: "Gourde", prix: "8 €" },
-  { nom: "Stickers", prix: "2 €" },
-];
+export const goodies: Goodie[] = [{ nom: "Ecocup" }, { nom: "Affiche" }, { nom: "Time's up" }, { nom: "Tote bag" }];
 
-export type Partenaire = { nom: string; description: string; lien?: string };
+export type Partenaire = { nom: string; description: string; lien?: { href: string; label: string } };
 export const partenaires: Partenaire[] = [
-  { nom: "Partenaire A", description: "Courte description du partenaire." },
-  { nom: "Partenaire B", description: "Courte description du partenaire." },
-];
-
-export type Membre = { prenom: string; role: string; pole: string };
-export const membres: Membre[] = [
-  { prenom: "Prénom 1", role: "Président·e", pole: "Bureau" },
-  { prenom: "Prénom 2", role: "Trésorier·e", pole: "Bureau" },
-  { prenom: "Prénom 3", role: "Responsable soirées", pole: "Événementiel" },
-  { prenom: "Prénom 4", role: "Membre", pole: "Événementiel" },
-  { prenom: "Prénom 5", role: "Responsable com", pole: "Communication" },
-  { prenom: "Prénom 6", role: "Membre", pole: "Communication" },
+  {
+    nom: "[Partenaire 1]",
+    description: "Courte description du partenaire et de ce qu'il apporte aux étudiants.",
+    lien: { href: "#", label: "Voir le site" },
+  },
+  {
+    nom: "[Partenaire 2]",
+    description: "Courte description du partenaire et de ce qu'il apporte aux étudiants.",
+    lien: { href: "#", label: "Instagram" },
+  },
+  { nom: "[Partenaire 3]", description: "Courte description du partenaire. Lien facultatif." },
 ];
 
 export type Categorie = "Facile" | "Moyen" | "Difficile";
