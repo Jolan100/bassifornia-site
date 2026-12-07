@@ -11,14 +11,14 @@ export default function Chanson() {
         <Section title="Les paroles">
           <Card>
             <p className="text-lg leading-relaxed text-slate-700">
-              Les paroles de la chanson s&apos;afficheront ici, en grand pour rester lisibles sur téléphone.
+              Les paroles de la chanson s&apos;afficheront ici.
             </p>
           </Card>
         </Section>
         <Section title="Écouter et danser">
           <div className="space-y-4">
-            <ComingSoon title="Audio à venir">Le lecteur audio apparaîtra dès que la chanson sera prête.</ComingSoon>
-            <ComingSoon title="Vidéo à venir">La vidéo de la chorée sera ajoutée ici.</ComingSoon>
+            <ComingSoon title="Audio à venir"></ComingSoon>
+            <ComingSoon title="Vidéo à venir">La vidéo de la chorée.</ComingSoon>
           </div>
         </Section>
       </div>
