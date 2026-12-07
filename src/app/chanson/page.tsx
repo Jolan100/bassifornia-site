@@ -17,7 +17,7 @@ export default function Chanson() {
         </Section>
         <Section title="Écouter et danser">
           <div className="space-y-4">
-            <ComingSoon title="Audio à venir"></ComingSoon>
+            <ComingSoon title="Audio à venir">Bientôt dispo</ComingSoon>
             <ComingSoon title="Vidéo à venir">La vidéo de la chorée.</ComingSoon>
           </div>
         </Section>
