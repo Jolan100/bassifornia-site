@@ -10,8 +10,8 @@ function CarteMembre({ membre, pole }: { membre: Membre; pole: PoleId }) {
   const estResponsable = membre.responsable === pole;
   const initiales = `${membre.prenom[0]}${membre.nom[0]}`.toUpperCase();
   return (
-    <li className="flex items-center gap-4 rounded-2xl bg-white p-3">
-      <div className="relative flex h-[88px] w-[88px] flex-none items-center justify-center overflow-hidden rounded-xl bg-ciel font-titre text-3xl text-teinte">
+    <li className="flex items-center gap-4 carte rounded-2xl p-3">
+      <div className="relative flex h-[88px] w-[88px] flex-none items-center justify-center overflow-hidden rounded-xl bg-white/60 font-titre text-3xl text-teinte">
         {membre.photo ? (
           <Image src={membre.photo} alt="" fill sizes="88px" className="object-cover" />
         ) : (

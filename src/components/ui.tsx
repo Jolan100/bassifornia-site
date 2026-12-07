@@ -40,7 +40,7 @@ export function Section({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white p-5 ${className}`}>{children}</div>;
+  return <div className={`carte rounded-2xl p-5 ${className}`}>{children}</div>;
 }
 
 /**
@@ -56,11 +56,11 @@ export function DemoBadge() {
 }
 
 /** Encart « fonctionnalité à venir ». */
-export function ComingSoon({ title, children }: { title: string; children: ReactNode }) {
+export function ComingSoon({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="rounded-2xl border-2 border-dashed border-white/70 bg-white/85 p-6 text-center">
       <p className="font-titre text-xl text-nuit">{title}</p>
-      <div className="mx-auto mt-2 max-w-xl text-sm text-nuit">{children}</div>
+      {children && <div className="mx-auto mt-2 max-w-xl text-sm text-nuit">{children}</div>}
     </div>
   );
 }

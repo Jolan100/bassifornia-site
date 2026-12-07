@@ -81,8 +81,8 @@ export default function Accueil() {
       <Section title="Menu du jour" aside={<DemoBadge />}>
         <ul className="flex flex-col gap-2.5">
           {menuDuJour.map((r) => (
-            <li key={r.moment} className="flex items-center gap-3.5 rounded-2xl bg-white px-4 py-3.5">
-              <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-ciel">
+            <li key={r.moment} className="flex items-center gap-3.5 carte rounded-2xl px-4 py-3.5">
+              <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white/60">
                 <svg
                   width="22"
                   height="22"
@@ -109,8 +109,8 @@ export default function Accueil() {
       <Section title="Les goodies" aside={<DemoBadge />}>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {goodies.map((g) => (
-            <li key={g.nom} className="overflow-hidden rounded-2xl bg-white">
-              <div className="flex h-[130px] items-center justify-center bg-ciel text-xs font-semibold text-teinte">
+            <li key={g.nom} className="carte overflow-hidden rounded-2xl">
+              <div className="flex h-[130px] items-center justify-center bg-white/50 text-xs font-semibold text-teinte">
                 [Photo du produit]
               </div>
               <div className="px-3 py-2.5">
@@ -126,8 +126,8 @@ export default function Accueil() {
       <Section title="Nos partenaires" aside={<DemoBadge />} className="pb-10">
         <ul className="flex flex-col gap-2.5">
           {partenaires.map((p) => (
-            <li key={p.nom} className="flex items-start gap-3.5 rounded-2xl bg-white p-3.5">
-              <div className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-ciel text-[10px] font-semibold text-[#4A5A66]">
+            <li key={p.nom} className="flex items-start gap-3.5 carte rounded-2xl p-3.5">
+              <div className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-white/60 text-[10px] font-semibold text-[#4A5A66]">
                 LOGO
               </div>
               <div className="min-w-0 flex-1">

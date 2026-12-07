@@ -15,10 +15,10 @@ export default function Presentation() {
       />
 
       <Section title="Le mot de la présidente" className="!pt-6">
-        <div className="flex flex-col gap-3.5 rounded-[20px] bg-white p-5">
+        <div className="flex flex-col gap-3.5 carte rounded-[20px] p-5">
           <div className="flex items-center gap-3.5">
             {/* Photo de la présidente à ajouter. */}
-            <div className="flex h-[84px] w-[84px] flex-none items-center justify-center rounded-full border-[3px] border-atoll bg-ciel text-[11px] font-semibold text-teinte">
+            <div className="flex h-[84px] w-[84px] flex-none items-center justify-center rounded-full border-[3px] border-atoll bg-white/60 text-[11px] font-semibold text-teinte">
               [Photo]
             </div>
             <div>
