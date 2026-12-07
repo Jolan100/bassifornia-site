@@ -21,16 +21,30 @@
   --font-sans: var(--font-texte);
   --font-titre: var(--font-titre-local, var(--font-titre-secours));
   --font-deco: var(--font-damion);
+
+  /* Tokens des maquettes (déc. 2026) */
+  --color-nuit: #0b2a3c; /* bleu foncé : texte sur le bleu, boutons, pied de page */
+  --color-nuit-700: #0e3448;
+  --color-ciel: #e6f7fb; /* fond des pastilles et emplacements photo */
+  --color-teinte: #00708a; /* petits libellés bleus sur fond blanc */
 }
 
 :root {
-  --background: #f7fbfc;
-  --foreground: #0b2530;
+  --background: #00b1d2;
+  --foreground: #0b2a3c;
+}
+
+/* Toute la page est bleue avec un léger dégradé (maquette validée) ;
+   seuls l'en-tête blanc et le pied de page bleu foncé changent. */
+html {
+  /* Fond posé sur <html> pour que le dégradé du <body> couvre toute la hauteur
+     de la page au lieu de se répéter à chaque hauteur d'écran. */
+  background-color: #00a6c6;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: linear-gradient(180deg, #19bcda 0%, #00b1d2 45%, #00a6c6 100%) no-repeat;
+  color: var(--color-nuit);
 }
 
 h1,
