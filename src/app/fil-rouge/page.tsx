@@ -9,7 +9,7 @@ export default function FilRouge() {
       <PageHeader title="Fil rouge" />
       <Section>
         <ComingSoon title="Le fil rouge arrive bientôt">
-          Reste connecté : les infos et les consignes seront dévoilées ici pendant la campagne.
+          Restez branché, la com anim va cook un truc
         </ComingSoon>
       </Section>
     </>
