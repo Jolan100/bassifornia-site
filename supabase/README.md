@@ -26,8 +26,29 @@ Tout se passe sur https://supabase.com/dashboard, dans le projet Bassifornia.
 2. **SQL Editor** > **New query** : colle `02_devenir_admin.sql`, remplace l'adresse par la tienne, **Run**.
 3. Sur le site, « Mon espace » affiche alors « Tu es administrateur ».
 
-## À savoir : les e-mails
-Sans serveur d'e-mails personnel (SMTP), Supabase n'envoie les e-mails qu'aux
-membres de l'équipe du projet Supabase, avec une limite de quelques e-mails par
-heure. Suffisant pour tester, PAS pour la campagne : il faudra brancher un SMTP
-gratuit (ex. Brevo) avant l'ouverture aux étudiants.
+## Les e-mails (Brevo)
+Les e-mails partent par Brevo depuis `no-reply@bassifornia.fr` (domaine
+authentifié chez Brevo, enregistrements DKIM/DMARC/SPF dans la zone DNS OVH).
+Dans Supabase, **Authentication > Emails > SMTP Settings** : hôte
+`smtp-relay.brevo.com`, port 587, identifiant et clé SMTP pris dans
+Brevo > **SMTP et API**. Offre gratuite Brevo : 300 e-mails par jour.
+
+Limites réglées dans **Authentication > Rate Limits** : 300 e-mails/heure,
+100 inscriptions/connexions et 100 vérifications par 5 min et par adresse IP
+(le wifi de l'INSA sort sans doute par une seule IP).
+
+### Modèles d'e-mail en français
+Les modèles sont dans `supabase/emails/`. Pour les mettre à jour :
+**Authentication > Emails > Templates**, choisis le modèle, remplace le
+**Subject** et colle le fichier HTML dans **Body**, puis **Save**.
+
+| Modèle Supabase | Fichier | Sujet |
+| --- | --- | --- |
+| Confirm sign up | `confirmation-inscription.html` | Confirme ton inscription à BASSIFORNIA |
+| Reset password | `mot-de-passe-oublie.html` | Ton nouveau mot de passe BASSIFORNIA |
+| Change email address | `changement-adresse.html` | Confirme ta nouvelle adresse e-mail |
+
+Les liens « confirmation » et « mot de passe oublié » mènent directement à
+`/auth/confirm?token_hash=…` : ils marchent même si l'e-mail est ouvert sur un
+autre appareil que celui de l'inscription (par ex. inscription sur PC, e-mail
+lu sur téléphone).
