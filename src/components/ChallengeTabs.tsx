@@ -27,9 +27,6 @@ export function ChallengeTabs({ categories, defis }: { categories: Categorie[]; 
       <ul role="tabpanel" className="mt-4 grid gap-4 sm:grid-cols-2">
         {visibles.map((d) => (
           <li key={d.titre} className="flex flex-col carte rounded-2xl p-5">
-            <span className="self-start rounded-full bg-atoll-50 px-2.5 py-0.5 text-xs font-semibold text-atoll-700">
-              {d.categorie}
-            </span>
             <p className="mt-1 flex-1 text-sm text-slate-600">{d.description}</p>
             <Link
               href="/connexion"
