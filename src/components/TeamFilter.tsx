@@ -38,21 +38,25 @@ function CarteMembre({ membre, pole }: { membre: Membre; pole: PoleId }) {
 export function TeamFilter({ poles, membres }: { poles: Pole[]; membres: Membre[] }) {
   const [filtre, setFiltre] = useState<Filtre>("tous");
   const visibles = filtre === "tous" ? poles : poles.filter((p) => p.id === filtre);
-  const boutons: { id: Filtre; nom: string }[] = [{ id: "tous", nom: "Tous" }, ...poles];
+  const boutons: { id: Filtre; nom: string; nombre: number }[] = [
+    { id: "tous", nom: "Tous", nombre: membres.length },
+    ...poles.map((p) => ({ id: p.id, nom: p.nom, nombre: membres.filter((m) => m.poles.includes(p.id)).length })),
+  ];
 
   return (
     <div>
-      {/* 15 boutons : on fait défiler la rangée horizontalement plutôt que d'empiler 5 lignes. */}
-      <div role="group" aria-label="Filtrer par pôle" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2">
+      {/* Tous les pôles visibles d'un coup : les pastilles passent à la ligne. */}
+      <div role="group" aria-label="Filtrer par pôle" className="flex flex-wrap justify-center gap-2">
         {boutons.map((b) => (
           <button
             key={b.id}
             type="button"
             aria-pressed={filtre === b.id}
             onClick={() => setFiltre(b.id)}
-            className="min-h-10 shrink-0 rounded-full border-2 border-white bg-white px-4 text-sm font-semibold text-nuit hover:bg-ciel aria-pressed:border-nuit aria-pressed:bg-nuit aria-pressed:text-white"
+            className="min-h-9 rounded-full border-2 border-white bg-white px-3 text-sm font-semibold whitespace-nowrap text-nuit hover:bg-ciel aria-pressed:border-nuit aria-pressed:bg-nuit aria-pressed:text-white sm:min-h-10 sm:px-4"
           >
-            {b.nom}
+            {b.nom} <span className="opacity-70">({b.nombre})</span>
+            <span className="sr-only"> membres</span>
           </button>
         ))}
       </div>
