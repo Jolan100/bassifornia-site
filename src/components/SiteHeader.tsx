@@ -3,14 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { loginItem, navItems } from "@/lib/navigation";
+import { useState, type ReactNode } from "react";
+import { navItems } from "@/lib/navigation";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export function SiteHeader() {
+/** `lienCompte*` : bouton Connexion / Mon espace, rendu côté serveur (voir LienCompte). */
+export function SiteHeader({
+  lienCompteBureau,
+  lienCompteMobile,
+}: {
+  lienCompteBureau: ReactNode;
+  lienCompteMobile: ReactNode;
+}) {
   const pathname = usePathname();
   // On mémorise la page sur laquelle le menu a été ouvert : il se referme
   // tout seul dès qu'on change de page.
@@ -46,14 +53,7 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href={loginItem.href}
-                className="ml-2 rounded-full bg-nuit px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-nuit-700"
-              >
-                {loginItem.label}
-              </Link>
-            </li>
+            <li>{lienCompteBureau}</li>
           </ul>
         </nav>
 
@@ -91,14 +91,7 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
-            <li className="pt-2">
-              <Link
-                href={loginItem.href}
-                className="block rounded-xl bg-nuit px-3 py-3 text-center text-base font-semibold text-white hover:bg-nuit-700"
-              >
-                {loginItem.label}
-              </Link>
-            </li>
+            <li className="pt-2">{lienCompteMobile}</li>
           </ul>
         </nav>
       )}
