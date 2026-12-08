@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Damion, Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { LienCompte } from "@/components/compte/LienCompte";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -44,7 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${texte.variable} ${titre.variable} ${titreSecours.variable} ${damion.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <SiteHeader />
+        <SiteHeader
+          lienCompteBureau={<LienCompte variante="bureau" />}
+          lienCompteMobile={<LienCompte variante="mobile" />}
+        />
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
