@@ -44,8 +44,9 @@ export const categoriesDefis: Categorie[] = ["Facile", "Moyen", "Difficile"];
 
 export type Defi = { titre: string; description: string; categorie: Categorie };
 export const defis: Defi[] = [
-  { titre: "Photo de groupe", description: "Prends une photo avec 5 personnes de ta promo.", categorie: "Facile" },
-  { titre: "Selfie avec un prof", description: "Un selfie avec un enseignant volontaire.", categorie: "Facile" },
-  { titre: "Chorée en public", description: "Reproduis la chorée de la liste dans un lieu public.", categorie: "Moyen" },
-  { titre: "Van en carton", description: "Construis un van Bassifornia en carton.", categorie: "Difficile" },
+  { titre: "Mascotte", description: "Faire un calin à la mascotte", categorie: "Facile" },
+  { titre: "Van bleu", description: "Prendre une photo avec un van bleu", categorie: "Facile" },
+  { titre: "Course de truite", description: "Gagner une course de truite contre LA TRUITE", categorie: "Difficile" },
+  { titre: "Van en carton", description: "Construis un van Bassifornia en carton.", categorie: "Moyen" },
+  { titre: "Abosolute", description: "Réciter dans l'ordre tous les noms de famille d'Abosolute", categorie: "Moyen" },
 ];
