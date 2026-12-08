@@ -10,7 +10,7 @@ export default function Connexion() {
       <div className="mx-auto max-w-md px-4 py-8">
         <Card>
           <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-            Les comptes ne sont pas encore ouverts. Ce formulaire est un aperçu.
+            Les comptes ne sont pas encore ouverts.
           </p>
           <form className="space-y-4">
             <fieldset disabled className="space-y-4">
