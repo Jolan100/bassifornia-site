@@ -30,7 +30,6 @@ export function ChallengeTabs({ categories, defis }: { categories: Categorie[]; 
             <span className="self-start rounded-full bg-atoll-50 px-2.5 py-0.5 text-xs font-semibold text-atoll-700">
               {d.categorie}
             </span>
-            <h3 className="mt-2 text-xl text-atoll-900">{d.titre}</h3>
             <p className="mt-1 flex-1 text-sm text-slate-600">{d.description}</p>
             <Link
               href="/connexion"
