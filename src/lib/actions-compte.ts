@@ -120,7 +120,7 @@ export async function demanderNouveauMotDePasse(
 
   return {
     succes:
-      "Si un compte existe avec cette adresse, un e-mail vient d'être envoyé. Ouvre le lien sur ce même appareil et dans ce même navigateur.",
+      "Si un compte existe avec cette adresse, un e-mail vient d'être envoyé. Pense à regarder dans tes spams.",
   };
 }
 
