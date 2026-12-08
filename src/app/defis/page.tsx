@@ -14,8 +14,7 @@ export default function Defis() {
       />
       <Section title="Classement général">
         <ComingSoon title="Classement à venir">
-          Le classement sera calculé automatiquement à partir des participations validées. Les règles de points
-          restent à définir.
+          Le classement sera calculé automatiquement à partir des participations validées.
         </ComingSoon>
       </Section>
       <Section title="Les défis" aside={<DemoBadge />}>
