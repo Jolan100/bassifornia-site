@@ -11,7 +11,7 @@ export default function Presentation() {
       <PageHeader
         title="Présentation"
         accroche="Qui sommes-nous ?"
-        intro="Le mot de la présidente, et nos 42 membres organisés en 14 pôles"
+        intro="Découvre le mot de la présidente et nos 42 membres"
       />
 
       <Section title="Le mot de la présidente" className="!pt-6">
