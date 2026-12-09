@@ -27,15 +27,15 @@ export type Partenaire = { nom: string; description: string; lien?: { href: stri
 export const partenaires: Partenaire[] = [
   {
     nom: "[Partenaire 1]",
-    description: "Courte description du partenaire et de ce qu'il apporte aux étudiants.",
+    description: "Description",
     lien: { href: "#", label: "Voir le site" },
   },
   {
     nom: "[Partenaire 2]",
-    description: "Courte description du partenaire et de ce qu'il apporte aux étudiants.",
+    description: "Description",
     lien: { href: "#", label: "Instagram" },
   },
-  { nom: "[Partenaire 3]", description: "Courte description du partenaire. Lien facultatif." },
+  { nom: "[Partenaire 3]", description: "Description" },
 ];
 
 export type Categorie = "Facile" | "Moyen" | "Difficile";
