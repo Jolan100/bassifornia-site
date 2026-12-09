@@ -68,5 +68,5 @@ export const classementSpesDemo: { spe: Specialite; points: number }[] = [
   { spe: "GT", points: 205 },
   { spe: "GE", points: 345 },
   { spe: "GM", points: 480 },
-  { spe: "PL", points: 95 },
+  { spe: "PL", points: 0 },
 ];
