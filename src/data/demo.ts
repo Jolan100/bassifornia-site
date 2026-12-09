@@ -52,7 +52,7 @@ export const defis: Defi[] = [
 ];
 
 /** Les spécialités de l'INSA Strasbourg, pour le classement par spé. */
-export const specialites = ["MIQ (les goats)", "GC", "GT2E", "STH", "AI", "GT", "GE", "GM", "PL"] as const;
+export const specialites = ["MIQ", "GC", "GT2E", "STH", "AI", "GT", "GE", "GM", "PL"] as const;
 export type Specialite = (typeof specialites)[number];
 
 /**
@@ -60,7 +60,7 @@ export type Specialite = (typeof specialites)[number];
  * Sera calculé à partir des défis validés quand la base sera branchée.
  */
 export const classementSpesDemo: { spe: Specialite; points: number }[] = [
-  { spe: "MIQ (les goats)", points: 600 },
+  { spe: "MIQ", points: 700 },
   { spe: "GC", points: 420 },
   { spe: "GT2E", points: 180 },
   { spe: "STH", points: 150 },
