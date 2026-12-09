@@ -10,7 +10,7 @@ export default function Defis() {
     <>
       <PageHeader
         title="Défis"
-        intro="Relève les défis, envoie ta photo ou ta vidéo, et grimpe au classement. Une participation par défi."
+        intro="Relève les défis, envoie ta photo ou ta vidéo, et grimpe au classement."
       />
       <Section title="Classement général">
         <ComingSoon title="Classement à venir">
