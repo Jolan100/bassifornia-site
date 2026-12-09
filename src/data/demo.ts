@@ -16,7 +16,7 @@ export type MomentRepas = "petit-dej" | "midi" | "gouter";
 export type Repas = { moment: MomentRepas; libelle: string; plat: string };
 export const menuDuJour: Repas[] = [
   { moment: "petit-dej", libelle: "Petit-déjeuner MIA 1 et 2", plat: "Brioche, cookies & jus d'orange" },
-  { moment: "midi", libelle: "Midi", plat: "Hot Dog, milkshake" },
+  { moment: "midi", libelle: "Midi", plat: "Hot Dog" },
   { moment: "gouter", libelle: "Goûter", plat: "Brookie & rose des sables" },
 ];
 
