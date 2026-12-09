@@ -1,11 +1,12 @@
 /**
- * Moteur des deux mini-jeux de la truite (canvas 2D, sans dépendance).
+ * Moteur des mini-jeux (canvas 2D, sans dépendance) : socle commun et Flappy Truite.
+ * La Galerie est dans galerie.ts.
  * Tout est dessiné en code pour l'instant : chaque fonction de dessin
  * (truite, hamecon, mouche, décors…) sera remplacée par les illustrations
  * faites main de la liste, sans toucher aux règles du jeu.
  */
 
-export type JeuId = "remontee" | "flappy";
+export type JeuId = "flappy" | "galerie";
 
 export const LARGEUR = 360;
 export const HAUTEUR = 540;
@@ -159,7 +160,7 @@ function dessinBonus(c: Ctx, h: Habillage, b: Bonus, t: number) {
   else bonusLogo(c, h, b.x, b.y, t);
 }
 
-function bandeau(c: Ctx, h: Habillage, score: number, record: number, info: string) {
+export function bandeau(c: Ctx, h: Habillage, score: number, record: number, info: string) {
   c.fillStyle = "#0B2A3Ccc";
   c.beginPath();
   c.roundRect(10, 10, LARGEUR - 20, 40, 12);
@@ -178,7 +179,7 @@ function bandeau(c: Ctx, h: Habillage, score: number, record: number, info: stri
   }
 }
 
-function panneau(c: Ctx, h: Habillage, titre: string, lignes: string[], t: number) {
+export function panneau(c: Ctx, h: Habillage, titre: string, lignes: string[], t: number) {
   c.fillStyle = "#0B2A3Cd9";
   c.beginPath();
   c.roundRect(30, 150, LARGEUR - 60, 220, 20);
@@ -243,226 +244,7 @@ export abstract class Jeu {
   }
 }
 
-/* ---------- Jeu 1 : La Remontée ---------- */
-
-const SOL = 430;
-type Obstacle = { k: "caillou" | "cascade" | "hamecon"; x: number; w: number; h: number; vu?: boolean };
-
-export class Remontee extends Jeu {
-  y = SOL - 6;
-  vy = 0;
-  enLair = false;
-  vitesse = 210;
-  distance = 0;
-  bonusPts = 0;
-  obstacles: Obstacle[] = [];
-  bonus: Bonus[] = [];
-  prochain = 1;
-  x2 = 0;
-  bouclier = 0;
-  invincible = 0;
-  gouttes: { x: number; y: number; vx: number; vy: number; l: number }[] = [];
-
-  get score() {
-    return Math.floor(this.distance / 12) + this.bonusPts;
-  }
-  reinitialiser() {
-    Object.assign(this, { t: 0, y: SOL - 6, vy: 0, enLair: false, vitesse: 210, distance: 0, bonusPts: 0, obstacles: [], bonus: [], prochain: 1, x2: 0, bouclier: 0, invincible: 0, gouttes: [] });
-  }
-  taper() {
-    if (this.relancer()) return;
-    if (!this.enLair) {
-      this.vy = -760;
-      this.enLair = true;
-      for (let i = 0; i < 6; i++) this.gouttes.push({ x: 80, y: SOL, vx: rnd(-80, 40), vy: rnd(-180, -60), l: 0.5 });
-    }
-  }
-  avancer(dt: number) {
-    this.t += dt;
-    if (this.etat === "fin") this.fin += dt;
-    const enJeu = this.etat === "jeu";
-    this.defilement += (enJeu ? this.vitesse : 120) * dt;
-    if (!enJeu) return;
-    // Accélère vite au début puis plafonne vers 440.
-    this.vitesse = 210 + 230 * (1 - Math.exp(-this.distance / 4000));
-    this.distance += this.vitesse * dt;
-    if (this.enLair) {
-      this.vy += 2100 * dt;
-      this.y += this.vy * dt;
-      if (this.y >= SOL - 6) {
-        this.y = SOL - 6;
-        this.vy = 0;
-        this.enLair = false;
-      }
-    }
-    this.x2 = Math.max(0, this.x2 - dt);
-    this.bouclier = Math.max(0, this.bouclier - dt);
-    this.invincible = Math.max(0, this.invincible - dt);
-    this.prochain -= dt;
-    if (this.prochain <= 0) {
-      const r = Math.random();
-      const k: Obstacle["k"] = this.distance < 1200 ? (r < 0.6 ? "caillou" : "cascade") : r < 0.4 ? "caillou" : r < 0.7 ? "cascade" : "hamecon";
-      const o: Obstacle = { k, x: LARGEUR + 20, w: 18, h: 0 };
-      if (k === "caillou") Object.assign(o, { w: rnd(32, 46), h: rnd(24, 34) });
-      else if (k === "cascade") Object.assign(o, { w: 26, h: rnd(60, 78) });
-      this.obstacles.push(o);
-      const q = Math.random();
-      if (q < 0.195) this.bonus.push({ k: q < 0.07 ? "logo" : "mouche", x: LARGEUR + 20 + rnd(90, 160), y: SOL - rnd(90, 140) });
-      this.prochain = rnd(1.05, 1.6) * (210 / this.vitesse) ** 0.3;
-    }
-    const moi = { x: 62, y: this.y - 8, w: 36, h: 16 };
-    for (const o of this.obstacles) {
-      o.x -= this.vitesse * dt;
-      const boite =
-        o.k === "hamecon"
-          ? { x: o.x - 2, y: 0, w: 18, h: SOL - 62 }
-          : o.k === "cascade"
-            ? { x: o.x + 4, y: SOL - o.h, w: o.w - 8, h: o.h }
-            : { x: o.x + 4, y: SOL - o.h + 4, w: o.w - 8, h: o.h };
-      if (!o.vu && this.invincible <= 0 && touche(moi, boite)) {
-        o.vu = true;
-        if (this.bouclier > 0) {
-          this.bouclier = 0;
-          this.invincible = 1;
-        } else this.terminer();
-      }
-    }
-    this.obstacles = this.obstacles.filter((o) => o.x > -80);
-    for (const b of this.bonus) {
-      b.x -= this.vitesse * dt;
-      if (!b.pris && touche(moi, { x: b.x - 14, y: b.y - 14, w: 28, h: 28 })) {
-        b.pris = true;
-        if (b.k === "mouche") {
-          this.x2 = 6;
-          this.bonusPts += 20;
-        } else {
-          this.bouclier = 6;
-          this.bonusPts += 10;
-        }
-      }
-    }
-    this.bonus = this.bonus.filter((b) => b.x > -30 && !b.pris);
-    if (this.x2 > 0) this.distance += this.vitesse * dt;
-    for (const p of this.gouttes) {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vy += 900 * dt;
-      p.l -= dt;
-    }
-    this.gouttes = this.gouttes.filter((p) => p.l > 0);
-  }
-  dessiner(c: Ctx) {
-    const s = this.defilement;
-    const W = LARGEUR;
-    let g = c.createLinearGradient(0, 0, 0, SOL);
-    g.addColorStop(0, "#7FD6EA");
-    g.addColorStop(1, "#D9F4FA");
-    c.fillStyle = g;
-    c.fillRect(0, 0, W, SOL);
-    c.fillStyle = "#FFE9A8";
-    c.beginPath();
-    c.arc(290, 90, 26, 0, 7);
-    c.fill();
-    const collines = (coul: string, base: number, amp: number, per: number, vit: number) => {
-      c.fillStyle = coul;
-      c.beginPath();
-      c.moveTo(0, SOL);
-      for (let x = 0; x <= W; x += 8) {
-        const u = (x + s * vit) / per;
-        c.lineTo(x, base - amp * (Math.sin(u) * 0.6 + Math.sin(u * 2.3 + 1) * 0.4));
-      }
-      c.lineTo(W, SOL);
-      c.fill();
-    };
-    collines("#5BA6C0", 300, 50, 90, 0.15);
-    collines("#2F7C5E", 360, 34, 60, 0.35);
-    c.fillStyle = "#24614A";
-    for (let i = 0; i < 9; i++) {
-      const x = boucle(i * 53 - s * 0.6, W + 60) - 30;
-      c.beginPath();
-      c.moveTo(x, SOL - 8);
-      c.lineTo(x + 10, SOL - 46);
-      c.lineTo(x + 20, SOL - 8);
-      c.fill();
-    }
-    g = c.createLinearGradient(0, SOL, 0, HAUTEUR);
-    g.addColorStop(0, "#00B1D2");
-    g.addColorStop(1, "#0B4F6C");
-    c.fillStyle = g;
-    c.fillRect(0, SOL - 6, W, HAUTEUR - SOL + 6);
-    c.strokeStyle = "#ffffff80";
-    c.lineWidth = 2;
-    for (let i = 0; i < 7; i++) {
-      const x = boucle(i * 70 - s, W + 70) - 35;
-      const y = SOL + 12 + (i % 3) * 28;
-      c.beginPath();
-      c.moveTo(x, y);
-      c.quadraticCurveTo(x + 10, y - 5, x + 20, y);
-      c.stroke();
-    }
-    for (const o of this.obstacles) {
-      if (o.k === "caillou") {
-        c.fillStyle = "#6E7B83";
-        c.beginPath();
-        c.moveTo(o.x, SOL + 4);
-        c.quadraticCurveTo(o.x + 2, SOL - o.h, o.x + o.w * 0.45, SOL - o.h);
-        c.quadraticCurveTo(o.x + o.w, SOL - o.h + 4, o.x + o.w, SOL + 4);
-        c.fill();
-        c.fillStyle = "#8F9DA5";
-        c.beginPath();
-        c.ellipse(o.x + o.w * 0.38, SOL - o.h + 7, o.w * 0.2, 4, -0.3, 0, 7);
-        c.fill();
-      } else if (o.k === "cascade") {
-        c.fillStyle = "#5C6970";
-        c.fillRect(o.x - 6, SOL - o.h - 8, o.w + 12, 12);
-        const fg = c.createLinearGradient(o.x, 0, o.x + o.w, 0);
-        fg.addColorStop(0, "#BFF1FB");
-        fg.addColorStop(0.5, "#fff");
-        fg.addColorStop(1, "#8EE3F3");
-        c.fillStyle = fg;
-        c.fillRect(o.x, SOL - o.h + 4, o.w, o.h);
-        c.strokeStyle = "#00B1D2";
-        c.lineWidth = 2;
-        for (let k = 0; k < 3; k++) {
-          const yy = SOL - o.h + ((this.t * 120 + k * 25) % o.h);
-          c.beginPath();
-          c.moveTo(o.x + 4, yy);
-          c.lineTo(o.x + o.w - 4, yy + 6);
-          c.stroke();
-        }
-        c.fillStyle = "#fff";
-        c.beginPath();
-        c.ellipse(o.x + o.w / 2, SOL, o.w * 0.9, 6, 0, 0, 7);
-        c.fill();
-      } else hamecon(c, o.x, 0, SOL - 56);
-    }
-    for (const b of this.bonus) dessinBonus(c, this.h, b, this.t);
-    c.fillStyle = "#fff";
-    for (const p of this.gouttes) {
-      c.globalAlpha = p.l * 2;
-      c.beginPath();
-      c.arc(p.x, p.y, 3, 0, 7);
-      c.fill();
-    }
-    c.globalAlpha = 1;
-    if (!(this.invincible > 0 && Math.floor(this.t * 12) % 2)) {
-      const ang = this.enLair ? Math.max(-0.5, Math.min(0.5, this.vy / 1400)) : Math.sin(this.t * 6) * 0.05;
-      truite(c, 80, this.y, ang, this.t, this.bouclier);
-    }
-    if (!this.enLair) {
-      c.fillStyle = "#00B1D2";
-      c.globalAlpha = 0.75;
-      c.fillRect(40, SOL - 2, 90, 10);
-      c.globalAlpha = 1;
-    }
-    const info = this.x2 > 0 ? `Mouche ×2 · ${Math.ceil(this.x2)} s` : this.bouclier > 0 ? `Bouclier Bassi · ${Math.ceil(this.bouclier)} s` : "";
-    bandeau(c, this.h, this.score, this.record, info);
-    if (this.etat === "menu") panneau(c, this.h, "La Remontée", ["Tape pour bondir hors de l'eau.", "Saute cailloux et cascades,", "reste sous les hameçons !"], this.t);
-    if (this.etat === "fin") panneau(c, this.h, "Ferrée !", [`Score : ${this.score}`, `Record : ${this.record}`, this.lignePlace()], this.t);
-  }
-}
-
-/* ---------- Jeu 2 : Flappy Truite ---------- */
+/* ---------- Flappy Truite ---------- */
 
 const SURFACE = 70;
 const FOND = 480;

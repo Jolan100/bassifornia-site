@@ -4,24 +4,6 @@ import type { JeuId } from "@/components/jeux/moteur";
 export type LigneClassement = { nom: string; score: number };
 
 export const classementsDemo: Record<JeuId, { jour: LigneClassement[]; general: LigneClassement[] }> = {
-  remontee: {
-    jour: [
-      { nom: "Léa M.", score: 2480 },
-      { nom: "Hugo B.", score: 2105 },
-      { nom: "Inès K.", score: 1890 },
-      { nom: "Tom R.", score: 1540 },
-      { nom: "Sarah D.", score: 1210 },
-      { nom: "Yanis F.", score: 980 },
-    ],
-    general: [
-      { nom: "Hugo B.", score: 4620 },
-      { nom: "Léa M.", score: 4410 },
-      { nom: "Camille P.", score: 3975 },
-      { nom: "Inès K.", score: 3300 },
-      { nom: "Noé V.", score: 2950 },
-      { nom: "Tom R.", score: 2600 },
-    ],
-  },
   flappy: {
     jour: [
       { nom: "Tom R.", score: 41 },
@@ -38,6 +20,24 @@ export const classementsDemo: Record<JeuId, { jour: LigneClassement[]; general: 
       { nom: "Léa M.", score: 47 },
       { nom: "Hugo B.", score: 40 },
       { nom: "Yanis F.", score: 35 },
+    ],
+  },
+  galerie: {
+    jour: [
+      { nom: "Camille P.", score: 38 },
+      { nom: "Inès K.", score: 31 },
+      { nom: "Hugo B.", score: 27 },
+      { nom: "Sarah D.", score: 22 },
+      { nom: "Noé V.", score: 18 },
+      { nom: "Lucas S.", score: 13 },
+    ],
+    general: [
+      { nom: "Inès K.", score: 52 },
+      { nom: "Camille P.", score: 47 },
+      { nom: "Tom R.", score: 41 },
+      { nom: "Hugo B.", score: 36 },
+      { nom: "Léa M.", score: 30 },
+      { nom: "Chloé A.", score: 26 },
     ],
   },
 };

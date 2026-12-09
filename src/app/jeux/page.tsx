@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Jeux" };
 export default function Jeux() {
   return (
     <>
-      <PageHeader title="Jeux" accroche="Les jeux de la truite" intro="Deux mini-jeux, un classement du jour qui rapporte des points, et un classement général." />
+      <PageHeader title="Jeux" accroche="La truite et le van" intro="Deux mini-jeux. Chaque jour, l'un des deux est le jeu du jour : son classement rapporte des points de campagne." />
       <Section>
         <JeuxTruite />
       </Section>

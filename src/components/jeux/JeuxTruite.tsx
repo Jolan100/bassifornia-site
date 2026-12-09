@@ -3,23 +3,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DemoBadge } from "@/components/ui";
 import { classementsDemo } from "@/data/jeux";
-import { Flappy, HAUTEUR, type Jeu, type JeuId, LARGEUR, POINTS_DU_JOUR, Remontee } from "./moteur";
+import { Galerie } from "./galerie";
+import { Flappy, HAUTEUR, type Jeu, type JeuId, LARGEUR, POINTS_DU_JOUR } from "./moteur";
 
 const JEUX: { id: JeuId; nom: string }[] = [
-  { id: "remontee", nom: "La Remontée" },
   { id: "flappy", nom: "Flappy Truite" },
+  { id: "galerie", nom: "La Galerie" },
 ];
 
 const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
-  remontee: {
-    intro: "Ta truite remonte la rivière toute seule, de plus en plus vite. Une tape = un bond.",
-    points: [
-      "Cailloux et cascades : saute par-dessus.",
-      "Hameçons : ne saute pas dessous, reste dans l'eau.",
-      "Mouche : points ×2 pendant 6 s.",
-      "Logo Bassi : bouclier pendant 6 s, il encaisse un choc.",
-    ],
-  },
   flappy: {
     intro: "La truite coule doucement, chaque tape lui donne un coup de queue vers le haut.",
     points: [
@@ -27,6 +19,16 @@ const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
       "Évite les hameçons en haut et les algues en bas.",
       "Ne touche pas le fond de la rivière.",
       "Mouche : points ×2 pendant 6 s. Logo Bassi : bouclier pendant 6 s. Ils sont hors des passages, à toi de prendre le risque.",
+    ],
+  },
+  galerie: {
+    intro: "Un bagage glisse de gauche à droite au-dessus du van. Une tape = tu le lâches sur la galerie du toit.",
+    points: [
+      "Il doit atterrir sur le bagage du dessous, sinon tout tombe.",
+      "1 point par bagage, 2 si tu le poses pile au centre (et les « parfaits » s'enchaînent en combo).",
+      "Plus la pile monte, plus elle oscille, et plus le bagage glisse vite.",
+      "Caisse Bassi : sangle qui stabilise la pile pendant 6 s.",
+      "Étapes à atteindre : Hollywood, Golden Gate, séquoia géant, avions… et la Lune.",
     ],
   },
 };
@@ -54,13 +56,13 @@ const abonner = (f: () => void) => {
   };
 };
 // Instantané sous forme de texte pour rester stable entre deux lectures.
-const instantane = () => `${lireRecord("remontee")}|${lireRecord("flappy")}`;
+const instantane = () => `${lireRecord("flappy")}|${lireRecord("galerie")}`;
 
 export function JeuxTruite() {
-  const [jeuId, setJeuId] = useState<JeuId>("remontee");
+  const [jeuId, setJeuId] = useState<JeuId>("flappy");
   const [periode, setPeriode] = useState<"jour" | "general">("jour");
-  const [recRemontee, recFlappy] = useSyncExternalStore(abonner, instantane, () => "0|0").split("|").map(Number);
-  const records: Record<JeuId, number> = { remontee: recRemontee, flappy: recFlappy };
+  const [recFlappy, recGalerie] = useSyncExternalStore(abonner, instantane, () => "0|0").split("|").map(Number);
+  const records: Record<JeuId, number> = { flappy: recFlappy, galerie: recGalerie };
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const jeuRef = useRef<Jeu | null>(null);
 
@@ -77,7 +79,7 @@ export function JeuxTruite() {
       ecrireRecord(jeuId, r);
     };
     const jour = () => classementsDemo[jeuId].jour.map((l) => l.score);
-    const Classe = jeuId === "remontee" ? Remontee : Flappy;
+    const Classe = jeuId === "galerie" ? Galerie : Flappy;
     const jeu = new Classe({ logo, policeTitre: police }, lireRecord(jeuId), surFin, jour);
     jeuRef.current = jeu;
 
@@ -197,7 +199,7 @@ export function JeuxTruite() {
             ))}
           </ol>
           <p className="mt-2 text-xs text-nuit/80">
-            Chaque soir, le top 10 du jour gagne des points pour le classement de campagne. Ton record est gardé sur ton téléphone pour l&apos;instant.
+            Chaque jour, un seul des deux jeux est le « jeu du jour » : son top 10 gagne des points pour le classement de campagne. Ton record est gardé sur ton téléphone pour l&apos;instant.
           </p>
         </div>
       </div>
