@@ -25,7 +25,7 @@ const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
     intro: "Un bagage glisse de gauche à droite au-dessus du van. Une tape = tu le lâches sur la galerie du toit.",
     points: [
       "Il doit atterrir sur le bagage du dessous, sinon tout tombe.",
-      "1 point par bagage, 2 si tu le poses pile au centre (et les « parfaits » s'enchaînent en combo).",
+      "1 point par bagage, 2 si tu le poses pile au centre.",
       "Plus la pile monte, plus elle oscille, et plus le bagage glisse vite.",
       "Caisse Bassi : sangle qui stabilise la pile pendant 6 s.",
       "Étapes à atteindre : Hollywood, Golden Gate, séquoia géant, avions… et la Lune.",
