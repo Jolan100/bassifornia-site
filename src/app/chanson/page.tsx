@@ -17,7 +17,7 @@ export default function Chanson() {
         <Section title="Le remix">
           <Card>
             <p className="text-lg leading-relaxed text-slate-700">
-              Les paroles de la chanson s&apos;afficheront ici.
+              Les paroles.
             </p>
           </Card>
         </Section>
