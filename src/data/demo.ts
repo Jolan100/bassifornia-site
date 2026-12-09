@@ -60,11 +60,11 @@ export type Specialite = (typeof specialites)[number];
  * Sera calculé à partir des défis validés quand la base sera branchée.
  */
 export const classementSpesDemo: { spe: Specialite; points: number }[] = [
-  { spe: "MIQ", points: 310 },
+  { spe: "MIQ (les goats)", points: 600 },
   { spe: "GC", points: 420 },
   { spe: "GT2E", points: 180 },
   { spe: "STH", points: 150 },
-  { spe: "AI", points: 260 },
+  { spe: "AI", points: 10 },
   { spe: "GT", points: 205 },
   { spe: "GE", points: 345 },
   { spe: "GM", points: 480 },
