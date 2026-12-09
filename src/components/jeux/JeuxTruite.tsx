@@ -18,7 +18,7 @@ const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
       "1 point par obstacle passé.",
       "Évite les hameçons en haut et les algues en bas.",
       "Ne touche pas le fond de la rivière.",
-      "Mouche : points ×2 pendant 6 s. Logo Bassi : bouclier pendant 6 s. Ils sont hors des passages, à toi de prendre le risque.",
+      "Mouche : points ×2 pendant 6 s. Logo Bassi : bouclier pendant 6 s.",
     ],
   },
   galerie: {
