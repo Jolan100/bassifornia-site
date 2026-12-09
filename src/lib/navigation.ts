@@ -10,7 +10,7 @@ export const navItems: NavItem[] = [
   { href: "/programme", label: "Programme" },
   { href: "/defis", label: "Défis" },
   { href: "/chanson", label: "Chanson et chorée" },
-  { href: "/fil-rouge", label: "Fil rouge" },
+  { href: "/fil-bleu", label: "Fil bleu" },
   { href: "/tombola", label: "Tombola" },
   { href: "/jeux", label: "Jeux" },
 ];

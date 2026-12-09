@@ -50,3 +50,23 @@ export const defis: Defi[] = [
   { titre: "Van en carton", description: "Construis un van Bassifornia en carton.", categorie: "Moyen" },
   { titre: "Abosolute", description: "Réciter dans l'ordre tous les noms de famille d'Abosolute", categorie: "Moyen" },
 ];
+
+/** Les spécialités de l'INSA Strasbourg, pour le classement par spé. */
+export const specialites = ["MIQ", "GC", "GT2E", "STH", "AI", "GT", "GE", "GM", "PL"] as const;
+export type Specialite = (typeof specialites)[number];
+
+/**
+ * Classement par spé FICTIF : total des points des étudiants de chaque spé.
+ * Sera calculé à partir des défis validés quand la base sera branchée.
+ */
+export const classementSpesDemo: { spe: Specialite; points: number }[] = [
+  { spe: "MIQ", points: 310 },
+  { spe: "GC", points: 420 },
+  { spe: "GT2E", points: 180 },
+  { spe: "STH", points: 150 },
+  { spe: "AI", points: 260 },
+  { spe: "GT", points: 205 },
+  { spe: "GE", points: 345 },
+  { spe: "GM", points: 480 },
+  { spe: "PL", points: 95 },
+];
