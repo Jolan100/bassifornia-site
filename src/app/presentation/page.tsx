@@ -33,8 +33,7 @@ export default function Presentation() {
             />
           </svg>
           <p className="leading-relaxed">
-            Salut à toutes et à tous ! Cette année, on vous embarque pour un road trip de folie à travers la
-            Californie, sans quitter l&apos;INSA.
+            On est les plus investis !!!
           </p>
           <p className="text-right font-deco text-[26px] text-teinte">Esther</p>
         </div>
