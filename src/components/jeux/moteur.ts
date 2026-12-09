@@ -1,6 +1,6 @@
 /**
  * Moteur des mini-jeux (canvas 2D, sans dépendance) : socle commun et Flappy Truite.
- * La Galerie est dans galerie.ts.
+ * Van Tower est dans galerie.ts.
  * Tout est dessiné en code pour l'instant : chaque fonction de dessin
  * (truite, hamecon, mouche, décors…) sera remplacée par les illustrations
  * faites main de la liste, sans toucher aux règles du jeu.

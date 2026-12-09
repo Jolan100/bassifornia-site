@@ -1,5 +1,5 @@
 /**
- * La Galerie : empiler des bagages sur le toit du van.
+ * Van Tower (id interne « galerie ») : empiler des bagages sur le toit du van.
  * Le bagage glisse de gauche à droite sur un câble, une tape le lâche.
  * Comme pour la truite, les dessins sont en code en attendant les illustrations.
  */
@@ -310,7 +310,7 @@ export class Galerie extends Jeu {
     }
     const info = this.sangle > 0 ? `Sangle Bassi · ${Math.ceil(this.sangle)} s` : this.combo > 1 ? `Combo parfait ×${this.combo}` : "";
     bandeau(c, this.h, this.points, this.record, info);
-    if (this.etat === "menu") panneau(c, this.h, "La Galerie", ["Tape pour lâcher le bagage.", "Empile tout sur le toit du van,", "sans rien faire tomber !"], this.t);
+    if (this.etat === "menu") panneau(c, this.h, "Van Tower", ["Tape pour lâcher le bagage.", "Empile tout sur le toit du van,", "sans rien faire tomber !"], this.t);
     if (this.etat === "fin" && this.fin > 0.5) {
       const etape = this.etape ? `Tu as atteint ${ETAPES[this.etape - 1].n} !` : `${n} bagage${n > 1 ? "s" : ""} chargé${n > 1 ? "s" : ""}`;
       panneau(c, this.h, "Tout est tombé !", [`Score : ${this.points} · Record : ${this.record}`, etape, this.lignePlace()], this.t);

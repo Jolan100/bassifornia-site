@@ -8,7 +8,7 @@ import { Flappy, HAUTEUR, type Jeu, type JeuId, LARGEUR, POINTS_DU_JOUR } from "
 
 const JEUX: { id: JeuId; nom: string }[] = [
   { id: "flappy", nom: "Flappy Truite" },
-  { id: "galerie", nom: "La Galerie" },
+  { id: "galerie", nom: "Van Tower" },
 ];
 
 const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
