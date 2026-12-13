@@ -6,10 +6,12 @@ import { classementsDemo } from "@/data/jeux";
 import { Galerie } from "./galerie";
 import { Flappy, HAUTEUR, type Jeu, type JeuId, LARGEUR, POINTS_DU_JOUR } from "./moteur";
 
-const JEUX: { id: JeuId; nom: string }[] = [
-  { id: "flappy", nom: "Flappy Truite" },
-  { id: "galerie", nom: "Van Tower" },
+const TOUS_LES_JEUX: { id: JeuId; nom: string; visible: boolean }[] = [
+  { id: "flappy", nom: "Flappy Truite", visible: true },
+  // Van Tower est masqué pour l'instant (le code reste prêt) : passer visible à true pour le remettre.
+  { id: "galerie", nom: "Van Tower", visible: false },
 ];
+const JEUX = TOUS_LES_JEUX.filter((j) => j.visible);
 
 const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
   flappy: {
@@ -59,7 +61,7 @@ const abonner = (f: () => void) => {
 const instantane = () => `${lireRecord("flappy")}|${lireRecord("galerie")}`;
 
 export function JeuxTruite() {
-  const [jeuId, setJeuId] = useState<JeuId>("flappy");
+  const [jeuId, setJeuId] = useState<JeuId>(JEUX[0].id);
   const [periode, setPeriode] = useState<"jour" | "general">("jour");
   const [recFlappy, recGalerie] = useSyncExternalStore(abonner, instantane, () => "0|0").split("|").map(Number);
   const records: Record<JeuId, number> = { flappy: recFlappy, galerie: recGalerie };
@@ -131,6 +133,7 @@ export function JeuxTruite() {
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,400px)_minmax(0,1fr)] md:items-start">
       <div>
+        {JEUX.length > 1 && (
         <div role="tablist" aria-label="Choix du jeu" className="mb-3 flex gap-1.5 rounded-2xl bg-nuit p-1.5">
           {JEUX.map((j) => (
             <button
@@ -145,6 +148,7 @@ export function JeuxTruite() {
             </button>
           ))}
         </div>
+        )}
         <div className="relative aspect-[2/3] w-full touch-manipulation select-none overflow-hidden rounded-3xl border-4 border-nuit bg-nuit shadow-xl">
           <canvas
             ref={canvasRef}
@@ -199,7 +203,7 @@ export function JeuxTruite() {
             ))}
           </ol>
           <p className="mt-2 text-xs text-nuit/80">
-            Chaque jour, un seul des deux jeux est le « jeu du jour » : son top 10 gagne des points pour le classement de campagne. Ton record est gardé sur ton téléphone pour l&apos;instant.
+            Chaque jour, le top 10 du jour gagne des points pour le classement de campagne. Ton record est gardé sur ton téléphone pour l&apos;instant.
           </p>
         </div>
       </div>
