@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Damion, Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { BandeauAppli } from "@/components/appli/BandeauAppli";
 import { LienCompte } from "@/components/compte/LienCompte";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -32,6 +33,8 @@ export const metadata: Metadata = {
     template: "%s · BASSIFORNIA",
   },
   description: "Site de campagne de la liste BASSIFORNIA pour le BDE de l'INSA Strasbourg.",
+  // Nom sous l'icône et plein écran sur iPhone.
+  appleWebApp: { capable: true, title: "BASSIFORNIA", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -51,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <BandeauAppli />
       </body>
     </html>
   );

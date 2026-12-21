@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { appliItem } from "@/lib/navigation";
 
 export function SiteFooter() {
   return (
@@ -10,6 +11,9 @@ export function SiteFooter() {
         <div className="flex gap-[18px] text-[13px]">
           <Link href="/programme" className="text-[#7FDDF0] underline hover:text-white">
             Programme PDF
+          </Link>
+          <Link href={appliItem.href} className="text-[#7FDDF0] underline hover:text-white">
+            {appliItem.label}
           </Link>
           <Link href="/connexion" className="text-[#7FDDF0] underline hover:text-white">
             Connexion

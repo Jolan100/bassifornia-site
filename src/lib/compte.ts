@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { cache } from "react";
 import { creerClientServeur } from "@/lib/supabase/server";
 
@@ -18,6 +19,7 @@ export type Compte = {
  * `cache` évite de refaire la requête plusieurs fois pendant un même rendu.
  */
 export const compteConnecte = cache(async (): Promise<Compte | null> => {
+  await io(); // Supabase lit l'heure : à faire à la requête, jamais au prérendu.
   const supabase = await creerClientServeur();
   if (!supabase) return null;
 
