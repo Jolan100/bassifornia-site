@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#00B1D2" />
+    <title>Pas de réseau · BASSIFORNIA</title>
+    <!-- Page autonome : tout est dans ce fichier, car rien d'autre n'est disponible sans réseau. -->
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100vh; min-height: 100dvh; padding: 24px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: #00b1d2; color: #0b2a3c; text-align: center;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      img { width: 130px; height: 130px; border-radius: 50%; }
+      h1 { font-size: 26px; }
+      p { max-width: 320px; line-height: 1.5; }
+      button {
+        margin-top: 8px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 14px;
+        background: #0b2a3c; color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="/icones/icone-192.png" alt="" />
+    <h1>Pas de réseau</h1>
+    <p>Le van est dans un tunnel. Vérifie ta connexion, puis réessaie.</p>
+    <button type="button" onclick="location.reload()">Réessayer</button>
+    <script>
+      addEventListener("online", () => location.reload());
+    </script>
+  </body>
+</html>

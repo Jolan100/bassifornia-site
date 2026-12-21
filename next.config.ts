@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/fil-rouge", destination: "/fil-bleu", permanent: true }];
   },
+  // Le navigateur doit toujours vérifier s'il existe une nouvelle version du service worker.
+  async headers() {
+    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {

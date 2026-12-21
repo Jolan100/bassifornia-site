@@ -26,6 +26,15 @@ Tout se passe sur https://supabase.com/dashboard, dans le projet Bassifornia.
 2. **SQL Editor** > **New query** : colle `02_devenir_admin.sql`, remplace l'adresse par la tienne, **Run**.
 3. Sur le site, « Mon espace » affiche alors « Tu es administrateur ».
 
+## 5. Activer les notifications
+1. **SQL Editor** > **New query** : colle tout `03_notifications.sql`, **Run**.
+2. Sur le site, ouvre **/admin** et clique **Activer les notifications** (une seule fois).
+3. Sur ton téléphone, installe l'appli depuis **/application**, connecte-toi et active les notifs.
+4. De retour sur **/admin**, **M'envoyer un test**, puis **Envoyer à tous** quand c'est bon.
+
+La clé privée qui signe les notifications est dans la table `push_cles`, lisible
+seulement par un admin. Ne la supprime pas : tous les abonnés seraient perdus.
+
 ## Les e-mails (Brevo)
 Les e-mails partent par Brevo depuis `no-reply@bassifornia.fr` (domaine
 authentifié chez Brevo, enregistrements DKIM/DMARC/SPF dans la zone DNS OVH).

@@ -24,6 +24,19 @@ Autres commandes : `npm run build` (vérifie que le site compile), `npm run lint
 | `src/app/globals.css` | Couleurs de la charte et polices. |
 | `public/` | Images (logo HD). L'icône d'onglet est `src/app/icon.png`. |
 
+## L'appli (PWA)
+
+Le site s'installe sur téléphone sans passer par un store (page `/application`).
+
+| Fichier | Rôle |
+|---|---|
+| `src/app/manifest.ts`, `public/icones/` | Nom, couleurs et icônes de l'appli. |
+| `public/sw.js`, `public/hors-ligne.html` | Réception des notifications et page « Pas de réseau ». Actifs seulement après `npm run build && npm start`, pas avec `npm run dev`. |
+| `src/components/appli/` | Bandeau d'accueil, guide d'installation, bouton des notifs, formulaire admin. |
+| `src/lib/notifs.ts` | Envoi des notifications (réutilisable pour le Bassi Real). |
+
+Mise en route des notifications : étape 5 de `supabase/README.md`.
+
 ## Charte graphique
 
 - Bleu principal **Blue Atoll Pure `#00B1D2`** (`bg-atoll`, `text-atoll`). Des nuances plus foncées (`atoll-700`, `atoll-900`) servent au texte et aux boutons, car le bleu pur n'est pas assez contrasté avec le blanc : sur fond bleu, on écrit en bleu très foncé.
