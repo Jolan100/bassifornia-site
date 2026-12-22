@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { FormProfil } from "@/components/compte/FormProfil";
 import { Card, ComingSoon, PageHeader, Section } from "@/components/ui";
 import { seDeconnecter } from "@/lib/actions-compte";
+import { appliItem } from "@/lib/navigation";
 import { compteConnecte, nomPublic } from "@/lib/compte";
 
 export const metadata: Metadata = { title: "Mon espace" };
@@ -47,6 +48,16 @@ async function Contenu({ searchParams }: { searchParams: PageProps<"/espace">["s
             Nom affiché dans le classement : <strong className="text-nuit">{nomPublic(compte)}</strong>
           </p>
           <FormProfil prenom={compte.prenom} nom={compte.nom} />
+        </Card>
+      </Section>
+
+      <Section title="L'appli et les notifs">
+        <Card>
+          <p className="text-[15px] leading-snug">
+            <Link href={appliItem.href} className="font-semibold text-teinte underline">
+              Installer l&apos;appli ou régler mes notifs
+            </Link>
+          </p>
         </Card>
       </Section>
 

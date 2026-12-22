@@ -13,7 +13,7 @@ export function SiteFooter() {
             Programme PDF
           </Link>
           <Link href={appliItem.href} className="text-[#7FDDF0] underline hover:text-white">
-            {appliItem.label}
+            L&apos;appli et les notifs
           </Link>
           <Link href="/connexion" className="text-[#7FDDF0] underline hover:text-white">
             Connexion

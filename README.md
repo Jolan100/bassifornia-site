@@ -17,7 +17,7 @@ Autres commandes : `npm run build` (vérifie que le site compile), `npm run lint
 
 | Dossier | Contenu |
 |---|---|
-| `src/app/` | Une page par dossier : `presentation/`, `programme/`, `defis/`, `chanson/`, `fil-rouge/`, `tombola/`, `connexion/`. L'accueil est `src/app/page.tsx`. |
+| `src/app/` | Une page par dossier : `programme/` (programmes, mot de la présidente, équipe), `defis/`, `chanson/`, `fil-bleu/`, `connexion/`. L'accueil, avec la tombola, est `src/app/page.tsx`. |
 | `src/components/` | Éléments réutilisés : en-tête, pied de page, cartes, filtres. |
 | `src/lib/navigation.ts` | La liste des rubriques du menu. |
 | `src/data/demo.ts` | **Contenu de démo** (marqué d'un badge sur le site). Il sera remplacé par la base de données. |

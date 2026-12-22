@@ -48,6 +48,13 @@ export function BandeauAppli() {
     }
   }, []);
 
+  // Installée depuis le navigateur : inutile de continuer à le proposer dans cet onglet.
+  useEffect(() => {
+    const fermerInstallation = () => fermer(FERME);
+    window.addEventListener("appinstalled", fermerInstallation);
+    return () => window.removeEventListener("appinstalled", fermerInstallation);
+  }, []);
+
   const installee = contexte === "installee";
   const cle = installee ? `${FERME}-notifs` : FERME;
   const masque = useSyncExternalStore(
