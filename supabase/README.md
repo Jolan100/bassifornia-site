@@ -56,6 +56,13 @@ servis par son cache). Photo et selfie pèsent au plus 200 Ko à deux, souvent m
 100 personnes qui regardent 100 Be Real, c'est entre 1 et 2 Go. À suivre dans **Organization > Usage**, et à
 déplacer vers Cloudflare R2 (téléchargements gratuits) avant la campagne.
 
+## 7. Activer le classement des jeux
+**SQL Editor** > **New query** : colle tout `05_jeux.sql`, **Run**. Les scores des
+comptes connectés s'enregistrent aussitôt.
+
+Pour tout remettre à zéro (par ex. juste avant la campagne), exécute
+`delete from public.jeux_scores;`. C'est définitif.
+
 ## Les e-mails (Brevo)
 Les e-mails partent par Brevo depuis `no-reply@bassifornia.fr` (domaine
 authentifié chez Brevo, enregistrements DKIM/DMARC/SPF dans la zone DNS OVH).
