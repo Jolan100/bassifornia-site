@@ -10,6 +10,6 @@ set role = 'admin'
 where id = (select id from auth.users where email = 'TON_ADRESSE@exemple.fr');
 
 -- Vérification : doit afficher une ligne avec role = admin
-select p.prenom, p.nom, p.role
+select u.email, p.pseudo, p.role
 from public.profils p join auth.users u on u.id = p.id
 where p.role = 'admin';

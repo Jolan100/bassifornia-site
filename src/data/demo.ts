@@ -1,3 +1,5 @@
+import type { Specialite } from "@/lib/profil";
+
 /**
  * Données de démonstration, uniquement pour visualiser la mise en page.
  * Elles seront remplacées par la base de données (Supabase) et gérées
@@ -50,10 +52,6 @@ export const defis: Defi[] = [
   { titre: "Van en carton", description: "Construis un van Bassifornia en carton.", categorie: "Moyen" },
   { titre: "Abosolute", description: "Réciter dans l'ordre tous les noms de famille d'Abosolute", categorie: "Moyen" },
 ];
-
-/** Les spécialités de l'INSA Strasbourg, pour le classement par spé. */
-export const specialites = ["MIQ", "GC", "GT2E", "STH", "AI", "GT", "GE", "GM", "PL"] as const;
-export type Specialite = (typeof specialites)[number];
 
 /**
  * Classement par spé FICTIF : total des points des étudiants de chaque spé.

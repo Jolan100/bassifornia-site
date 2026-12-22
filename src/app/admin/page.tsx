@@ -4,6 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LancerBeReal } from "@/components/be-real/LancerBeReal";
 import { FormActivation, FormNotification } from "@/components/appli/FormNotification";
+import { FormRemplacerPseudo } from "@/components/compte/FormRemplacerPseudo";
+import { ParticipantsTombola } from "@/components/tombola/ParticipantsTombola";
 import { Card, ComingSoon, PageHeader, Section } from "@/components/ui";
 import { duree, NOM_BE_REAL, PAGE_BE_REAL, type EtatBeReal, type PhotoBeReal } from "@/lib/be-real";
 import { compteConnecte } from "@/lib/compte";
@@ -90,9 +92,19 @@ async function Contenu() {
           <Notifications />
         </Card>
       </Section>
+      <Section title="Tombola">
+        <Card>
+          <ParticipantsTombola />
+        </Card>
+      </Section>
+      <Section title="Changer un pseudo">
+        <Card>
+          <FormRemplacerPseudo />
+        </Card>
+      </Section>
       <Section className="pb-10">
         <ComingSoon title="La suite arrive">
-          Modération des défis, tombola, classement et contenus arriveront ici, étape par étape.
+          Modération des défis, classement et contenus arriveront ici, étape par étape.
         </ComingSoon>
       </Section>
     </>

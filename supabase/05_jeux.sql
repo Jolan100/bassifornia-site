@@ -70,7 +70,7 @@ end;
 $$;
 
 -- 4. Le classement du jour ou général : les 10 premiers, plus la personne connectée si
---    elle est plus loin. Prénom + initiale seulement. À égalité, le premier arrivé est devant.
+--    elle est plus loin. À égalité, le premier arrivé est devant.
 create or replace function public.jeux_classement(p_jeu text, p_general boolean)
 returns table (rang int, nom text, score int, moi boolean)
 language sql stable security definer set search_path = ''
@@ -87,11 +87,10 @@ as $$
     from meilleurs m
   )
   select c.rang,
-         p.prenom || coalesce(' ' || nullif(upper(left(trim(p.nom), 1)), '') || '.', ''),
+         public.nom_public(c.user_id),
          c.score,
          c.user_id is not distinct from auth.uid()
   from classes c
-  join public.profils p on p.id = c.user_id
   where c.rang <= 10 or c.user_id = auth.uid()
   order by c.rang;
 $$;

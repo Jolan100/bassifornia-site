@@ -1,5 +1,6 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { destinationSure } from "@/lib/profil";
 import { creerClientServeur } from "@/lib/supabase/server";
 
 /**
@@ -10,8 +11,7 @@ import { creerClientServeur } from "@/lib/supabase/server";
  */
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
-  const suiteBrute = params.get("suite") ?? "/espace";
-  const suite = suiteBrute.startsWith("/") && !suiteBrute.startsWith("//") ? suiteBrute : "/espace";
+  const suite = destinationSure(params.get("suite"));
   const versConnexion = (message: string) =>
     NextResponse.redirect(new URL(`/connexion?message=${message}`, request.url));
 

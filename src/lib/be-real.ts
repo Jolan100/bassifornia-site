@@ -23,8 +23,7 @@ export type EtatBeReal = {
 /** Une ligne de be_real_fil(). */
 export type PhotoBeReal = {
   id: string;
-  prenom: string;
-  initiale: string;
+  pseudo: string;
   envoyee_le: string;
   retard_s: number;
   a_moi: boolean;

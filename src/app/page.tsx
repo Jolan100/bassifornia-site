@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Epingle } from "@/components/Epingle";
-import { Card, DemoBadge, DisabledButton, Section } from "@/components/ui";
+import { Tombola } from "@/components/tombola/Tombola";
+import { Card, DemoBadge, Section } from "@/components/ui";
 import { goodies, menuDuJour, partenaires, programmeDuJour, type MomentRepas } from "@/data/demo";
 import { NOM_BE_REAL, PAGE_BE_REAL } from "@/lib/be-real";
 import { tombolaItem } from "@/lib/navigation";
@@ -22,13 +23,6 @@ const iconesRepas: Record<MomentRepas, ReactNode> = {
     </>
   ),
 };
-
-const etapesTombola = [
-  "Connecte-toi à ton compte.",
-  "Clique sur « Participer à la tombola ».",
-  "Confirme ton nom, ton prénom et ta spécialité.",
-  "Télécharge ton ticket numéroté en PDF.",
-];
 
 export default function Accueil() {
   return (
@@ -128,21 +122,13 @@ export default function Accueil() {
       </Section>
 
       <Section id="tombola" title="La tombola">
-        <p className="mb-4 font-medium">Tente ta chance en quelques clics.</p>
+        <p className="mb-4 font-medium">
+          Un ticket par personne et par jour Bassifornia. Ton numéro reste affiché ici : montre-le si tu gagnes.
+        </p>
         <Card>
-          <ol className="space-y-3">
-            {etapesTombola.map((e, i) => (
-              <li key={e} className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-atoll-700 text-sm font-bold text-white">
-                  {i + 1}
-                </span>
-                <span className="pt-0.5">{e}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6">
-            <DisabledButton>Participation bientôt ouverte</DisabledButton>
-          </div>
+          <Suspense fallback={<p className="text-center text-sm">Chargement…</p>}>
+            <Tombola />
+          </Suspense>
         </Card>
       </Section>
 

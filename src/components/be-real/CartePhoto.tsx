@@ -11,7 +11,7 @@ const BOUTON = "min-h-11 px-2 text-sm font-semibold text-teinte underline disabl
 export function CartePhoto({ photo, admin }: { photo: PhotoBeReal; admin: boolean }) {
   const [enCours, demarrer] = useTransition();
   const [erreur, setErreur] = useState("");
-  const nom = `${photo.prenom} ${photo.initiale}.`;
+  const nom = photo.pseudo;
 
   function agir(question: string, action: () => Promise<EtatFormulaire>) {
     if (question && !window.confirm(question)) return;

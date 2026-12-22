@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { FormConnexion } from "@/components/compte/FormConnexion";
 import { Card, PageHeader } from "@/components/ui";
 import { compteConnecte } from "@/lib/compte";
+import { destinationSure } from "@/lib/profil";
 
 export const metadata: Metadata = { title: "Connexion" };
 
@@ -24,7 +25,7 @@ const MESSAGES: Record<string, { texte: string; ok: boolean }> = {
 async function Contenu({ searchParams }: { searchParams: PageProps<"/connexion">["searchParams"] }) {
   const params = await searchParams;
   const suite = typeof params.suite === "string" ? params.suite : undefined;
-  if (await compteConnecte()) redirect(suite ?? "/espace");
+  if (await compteConnecte()) redirect(destinationSure(suite));
 
   const message = typeof params.message === "string" ? MESSAGES[params.message] : undefined;
   return (

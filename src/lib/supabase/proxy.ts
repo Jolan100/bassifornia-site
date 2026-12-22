@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseKey, supabaseUrl } from "./config";
 
 /** Pages réservées aux comptes connectés : redirection vers /connexion sinon. */
-const PAGES_PROTEGEES = ["/espace", "/admin"];
+const PAGES_PROTEGEES = ["/espace", "/admin", "/mon-pseudo"];
 
 /** Rafraîchit la session Supabase à chaque requête et protège les pages privées. */
 export async function rafraichirSession(request: NextRequest) {

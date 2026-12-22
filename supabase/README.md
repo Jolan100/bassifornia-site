@@ -63,6 +63,19 @@ comptes connectés s'enregistrent aussitôt.
 Pour tout remettre à zéro (par ex. juste avant la campagne), exécute
 `delete from public.jeux_scores;`. C'est définitif.
 
+## 8. Pseudos, adresses INSA et tombola
+**SQL Editor** > **New query** : relance `01_comptes.sql`, `04_be_real.sql` et `05_jeux.sql`
+(ils ont changé), puis lance `06_tombola.sql`, dans cet ordre. Aucune donnée n'est effacée.
+Recolle aussi le modèle d'e-mail `confirmation-inscription.html` (il salue par le pseudo).
+
+- **Pseudo** : unique, sans tenir compte des majuscules ni des espaces. Pour en remplacer un
+  déplacé : **/admin** > **Changer un pseudo**.
+- **Adresses INSA** : seules les adresses en `@insa-strasbourg.fr` peuvent créer un compte, même
+  depuis le tableau de bord Supabase. Les comptes déjà créés gardent leur accès. Pour changer la
+  règle : `verifier_email_insa()` dans `01_comptes.sql` et `src/lib/profil.ts`.
+- **Jours de tombola** : **Table Editor** > `tombola_jours`. Les autres jours, seul un admin peut
+  prendre un ticket, pour essayer.
+
 ## Les e-mails (Brevo)
 Les e-mails partent par Brevo depuis `no-reply@bassifornia.fr` (domaine
 authentifié chez Brevo, enregistrements DKIM/DMARC/SPF dans la zone DNS OVH).

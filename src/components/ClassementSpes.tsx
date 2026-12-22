@@ -1,4 +1,4 @@
-import type { Specialite } from "@/data/demo";
+import type { Specialite } from "@/lib/profil";
 
 /** Classement des spés : rang, nom, barre proportionnelle au meneur et points. */
 export function ClassementSpes({ lignes }: { lignes: { spe: Specialite; points: number }[] }) {
