@@ -4,20 +4,60 @@ import { useEffect, useRef, useState, useTransition, type ChangeEvent } from "re
 import { MessageFormulaire } from "@/components/compte/champs";
 import { publierPhoto } from "@/lib/actions-be-real";
 import type { EtatFormulaire } from "@/lib/actions-compte";
-import { compresser } from "./compresser";
+import { Camera, type Prise } from "./Camera";
+import { compresserFichier } from "./compresser";
+import { ApercuPhotos } from "./DuoPhotos";
 
-type Apercu = { photo: Blob; url: string };
+type Apercu = Prise & { url: string; urlSelfie: string | null };
 
-/** Ouvre l'appareil photo, montre l'aperçu, puis envoie. */
+const PLEIN = "bg-nuit text-white hover:bg-nuit-700";
+const CONTOUR = "border-2 border-nuit bg-white text-nuit hover:bg-ciel";
+const BOUTON = "w-full rounded-full px-5 py-3 font-semibold disabled:cursor-wait disabled:opacity-70";
+
+/** Prend la photo et le selfie, montre l'aperçu, puis envoie. */
 export function EnvoiPhoto({ lancementId }: { lancementId: string }) {
   const champ = useRef<HTMLInputElement>(null);
+  const [camera, setCamera] = useState(false);
+  // Caméra du site inutilisable : on passe par l'appli photo du téléphone, sans selfie.
+  const [secours, setSecours] = useState(false);
   const [apercu, setApercu] = useState<Apercu | null>(null);
   const [etat, setEtat] = useState<EtatFormulaire>();
   const [enCours, demarrer] = useTransition();
 
   useEffect(() => {
-    if (apercu) return () => URL.revokeObjectURL(apercu.url);
+    if (!apercu) return;
+    return () => {
+      URL.revokeObjectURL(apercu.url);
+      if (apercu.urlSelfie) URL.revokeObjectURL(apercu.urlSelfie);
+    };
   }, [apercu]);
+
+  function montrer({ photo, selfie }: Prise) {
+    setCamera(false);
+    setEtat(undefined);
+    setApercu({
+      photo,
+      selfie,
+      url: URL.createObjectURL(photo),
+      urlSelfie: selfie && URL.createObjectURL(selfie),
+    });
+  }
+
+  function indisponible(refusee: boolean) {
+    setCamera(false);
+    setSecours(true);
+    setEtat({
+      erreur: refusee
+        ? "La caméra est bloquée pour ce site. Autorise-la dans les réglages puis recharge la page, ou utilise l'appli photo (sans selfie)."
+        : "Impossible d'ouvrir la caméra ici. Utilise l'appli photo de ton téléphone (sans selfie).",
+    });
+  }
+
+  function prendre() {
+    if (secours) champ.current?.click();
+    else if (!navigator.mediaDevices?.getUserMedia) indisponible(false);
+    else setCamera(true);
+  }
 
   function choisir(e: ChangeEvent<HTMLInputElement>) {
     const fichier = e.target.files?.[0];
@@ -25,9 +65,7 @@ export function EnvoiPhoto({ lancementId }: { lancementId: string }) {
     if (!fichier) return;
     demarrer(async () => {
       try {
-        const photo = await compresser(fichier);
-        setApercu({ photo, url: URL.createObjectURL(photo) });
-        setEtat(undefined);
+        montrer({ photo: await compresserFichier(fichier), selfie: null });
       } catch {
         setEtat({ erreur: "Impossible de lire cette photo. Essaie d'en reprendre une." });
       }
@@ -38,6 +76,7 @@ export function EnvoiPhoto({ lancementId }: { lancementId: string }) {
     if (!apercu) return;
     const donnees = new FormData();
     donnees.set("photo", apercu.photo, "photo.jpg");
+    if (apercu.selfie) donnees.set("selfie", apercu.selfie, "selfie.jpg");
     demarrer(async () => {
       try {
         setEtat(await publierPhoto(lancementId, donnees));
@@ -49,7 +88,8 @@ export function EnvoiPhoto({ lancementId }: { lancementId: string }) {
 
   return (
     <div className="space-y-4">
-      {/* capture : ouvre directement l'appareil photo sur téléphone. */}
+      {camera && <Camera onPrise={montrer} onFermer={() => setCamera(false)} onIndisponible={indisponible} />}
+      {/* capture : ouvre directement l'appli photo sur téléphone. */}
       <input
         ref={champ}
         type="file"
@@ -59,35 +99,21 @@ export function EnvoiPhoto({ lancementId }: { lancementId: string }) {
         className="hidden"
         aria-label="Prendre une photo"
       />
-      {apercu && (
-        // eslint-disable-next-line @next/next/no-img-element -- aperçu local, rien à optimiser
-        <img
-          src={apercu.url}
-          alt="Aperçu de ta photo"
-          className="mx-auto aspect-[3/4] w-full max-w-sm rounded-2xl bg-nuit object-contain"
-        />
-      )}
+      {apercu && <ApercuPhotos key={apercu.url} photo={apercu.url} selfie={apercu.urlSelfie} />}
       <MessageFormulaire etat={etat} />
       <div className="flex flex-col gap-2.5">
         {apercu && (
-          <button
-            type="button"
-            onClick={envoyer}
-            disabled={enCours}
-            className="w-full rounded-full bg-nuit px-5 py-3 font-semibold text-white hover:bg-nuit-700 disabled:cursor-wait disabled:opacity-70"
-          >
+          <button type="button" onClick={envoyer} disabled={enCours} className={`${BOUTON} ${PLEIN}`}>
             {enCours ? "Un instant…" : "Envoyer"}
           </button>
         )}
         <button
           type="button"
-          onClick={() => champ.current?.click()}
+          onClick={prendre}
           disabled={enCours}
-          className={`w-full rounded-full px-5 py-3 font-semibold disabled:cursor-wait disabled:opacity-70 ${
-            apercu ? "border-2 border-nuit bg-white text-nuit hover:bg-ciel" : "bg-nuit text-white hover:bg-nuit-700"
-          }`}
+          className={`${BOUTON} ${apercu ? CONTOUR : PLEIN}`}
         >
-          {apercu ? "Reprendre" : enCours ? "Un instant…" : "Prendre ma photo"}
+          {apercu ? "Reprendre" : enCours ? "Un instant…" : secours ? "Ouvrir l'appli photo" : "Prendre ma photo"}
         </button>
       </div>
       <p className="text-center text-xs leading-snug">

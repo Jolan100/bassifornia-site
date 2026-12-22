@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { effacerMaPhoto, modererPhoto, signalerPhoto } from "@/lib/actions-be-real";
 import type { EtatFormulaire } from "@/lib/actions-compte";
 import { duree, PAGE_BE_REAL, type PhotoBeReal } from "@/lib/be-real";
+import { DuoPhotos } from "./DuoPhotos";
 
 const BOUTON = "min-h-11 px-2 text-sm font-semibold text-teinte underline disabled:opacity-60";
 
@@ -25,13 +26,10 @@ export function CartePhoto({ photo, admin }: { photo: PhotoBeReal; admin: boolea
 
   return (
     <li className="carte overflow-hidden rounded-2xl">
-      {/* eslint-disable-next-line @next/next/no-img-element -- photo privée, déjà compressée */}
-      <img
-        src={`${PAGE_BE_REAL}/photo/${photo.id}`}
-        alt={`Photo de ${nom}`}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[3/4] w-full bg-nuit object-contain"
+      <DuoPhotos
+        photo={`${PAGE_BE_REAL}/photo/${photo.id}`}
+        selfie={photo.selfie ? `${PAGE_BE_REAL}/photo/${photo.id}?selfie` : null}
+        nom={nom}
       />
       <div className="flex flex-wrap items-center justify-between gap-x-3 px-4 py-2">
         <p className="py-1 leading-tight">

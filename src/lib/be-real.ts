@@ -29,7 +29,14 @@ export type PhotoBeReal = {
   retard_s: number;
   a_moi: boolean;
   signalements: number;
+  /** Absent tant que la dernière version de 04_be_real.sql n'a pas été lancée. */
+  selfie?: boolean;
 };
+
+/** Le selfie est rangé à côté de la photo de devant, sous le même nom. */
+export function cheminSelfie(chemin: string) {
+  return chemin.replace(/\.jpg$/, "-selfie.jpg");
+}
 
 /** 45 → « 45 s », 720 → « 12 min », 7500 → « 2 h 05 ». */
 export function duree(secondes: number) {

@@ -41,6 +41,9 @@ create table if not exists public.be_real_photos (
   unique (lancement_id, user_id)
 );
 
+-- La photo de devant peut être accompagnée d'un selfie (fichier « …-selfie.jpg »).
+alter table public.be_real_photos add column if not exists selfie boolean not null default false;
+
 create table if not exists public.be_real_signalements (
   photo_id  uuid not null references public.be_real_photos (id) on delete cascade,
   user_id   uuid not null references auth.users (id) on delete cascade,
@@ -130,10 +133,12 @@ $$;
 
 -- 6. Le fil : prénom + initiale seulement, comme dans les classements.
 --    Le nombre de signalements n'est donné qu'à l'admin.
-create or replace function public.be_real_fil(p_lancement uuid)
+--    (« drop » : nécessaire pour ajouter une colonne au résultat, aucune donnée effacée.)
+drop function if exists public.be_real_fil(uuid);
+create function public.be_real_fil(p_lancement uuid)
 returns table (
   id uuid, prenom text, initiale text, envoyee_le timestamptz, retard_s int,
-  a_moi boolean, signalements int
+  a_moi boolean, signalements int, selfie boolean
 )
 language sql stable security definer set search_path = ''
 as $$
@@ -142,7 +147,8 @@ as $$
          p.user_id = auth.uid(),
          case when public.est_admin() and not p.gardee
            then (select count(*)::int from public.be_real_signalements s where s.photo_id = p.id)
-           else 0 end
+           else 0 end,
+         p.selfie
   from public.be_real_photos p
   join public.be_real_lancements l on l.id = p.lancement_id
   join public.profils pr on pr.id = p.user_id
@@ -150,7 +156,8 @@ as $$
   order by p.envoyee_le desc;
 $$;
 
--- 7. Le fichier d'une photo, si on a le droit de la voir.
+-- 7. Le fichier d'une photo, si on a le droit de la voir. Celui du selfie a le même
+--    nom avec « -selfie » avant « .jpg ».
 create or replace function public.be_real_chemin(p_photo uuid)
 returns text
 language sql stable security definer set search_path = ''
@@ -178,8 +185,11 @@ begin
   ) then
     raise exception 'Photo manquante';
   end if;
-  insert into public.be_real_photos (lancement_id, user_id)
-  values (p_lancement, auth.uid())
+  insert into public.be_real_photos (lancement_id, user_id, selfie)
+  values (p_lancement, auth.uid(), exists (
+    select 1 from storage.objects
+    where bucket_id = 'be-real' and name = p_lancement || '/' || auth.uid() || '-selfie.jpg'
+  ))
   returning id into nouvelle;
   return nouvelle;
 end;
@@ -275,7 +285,10 @@ create or replace function public.be_real_fichier_modifiable(p_nom text)
 returns boolean
 language sql stable security definer set search_path = ''
 as $$
-  select p_nom = public.be_real_en_cours() || '/' || auth.uid() || '.jpg'
+  select p_nom in (
+      public.be_real_en_cours() || '/' || auth.uid() || '.jpg',
+      public.be_real_en_cours() || '/' || auth.uid() || '-selfie.jpg'
+    )
     and not exists (
       select 1 from public.be_real_photos
       where lancement_id = public.be_real_en_cours() and user_id = auth.uid()
@@ -291,7 +304,7 @@ as $$
     or exists (
       select 1 from public.be_real_photos p
       where p.lancement_id::text = split_part(p_nom, '/', 1)
-        and p.user_id::text || '.jpg' = split_part(p_nom, '/', 2)
+        and split_part(p_nom, '/', 2) in (p.user_id || '.jpg', p.user_id || '-selfie.jpg')
         and public.be_real_visible(p.id)
     );
 $$;
