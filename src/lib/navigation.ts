@@ -1,3 +1,5 @@
+import { NOM_BE_REAL, PAGE_BE_REAL } from "@/lib/be-real";
+
 export type NavItem = {
   href: string;
   label: string;
@@ -9,6 +11,7 @@ export const navItems: NavItem[] = [
   { href: "/presentation", label: "Présentation" },
   { href: "/programme", label: "Programme" },
   { href: "/defis", label: "Défis" },
+  { href: PAGE_BE_REAL, label: NOM_BE_REAL },
   { href: "/chanson", label: "Chanson et chorée" },
   { href: "/fil-bleu", label: "Fil bleu" },
   { href: "/tombola", label: "Tombola" },

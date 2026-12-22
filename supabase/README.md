@@ -35,6 +35,23 @@ Tout se passe sur https://supabase.com/dashboard, dans le projet Bassifornia.
 La clé privée qui signe les notifications est dans la table `push_cles`, lisible
 seulement par un admin. Ne la supprime pas : tous les abonnés seraient perdus.
 
+## 6. Ouvrir le Be Real
+1. **SQL Editor** > **New query** : colle tout `04_be_real.sql`, **Run**.
+2. Sur **/admin**, clique **Faire un essai** : toi seul reçois la notif et vois l'onglet s'ouvrir.
+3. Quand c'est bon, **Lancer pour tous**.
+
+Les réglages (3 min, 24 h) sont tout en haut du
+script : change-les puis relance-le en entier. Le nom affiché est dans
+`src/lib/be-real.ts`.
+
+Au bout de 24 h, la base cache les photos à tout le monde. Les fichiers sont
+effacés du stockage au lancement suivant ou à ta prochaine visite sur **/admin**.
+
+Quota gratuit Supabase : 1 Go stocké, 5 Go téléchargés par mois (plus 5 Go
+servis par son cache). Une photo pèse environ 100 Ko : 100 personnes qui regardent
+100 photos, c'est environ 1 Go. À suivre dans **Organization > Usage**, et à
+déplacer vers Cloudflare R2 (téléchargements gratuits) avant la campagne.
+
 ## Les e-mails (Brevo)
 Les e-mails partent par Brevo depuis `no-reply@bassifornia.fr` (domaine
 authentifié chez Brevo, enregistrements DKIM/DMARC/SPF dans la zone DNS OVH).
