@@ -45,8 +45,7 @@ const etapesIphone = (
       Ouvre <strong>bassifornia.fr</strong> dans <strong>Safari</strong>.
     </>
     <>
-      Touche <IconePartager /> <strong>Partager</strong>. Tu ne le vois pas ? Il est caché derrière les{" "}
-      <strong>trois points</strong>, à droite de l&apos;adresse.
+      Touche <IconePartager /> <strong>Partager</strong>.
     </>
     <>
       Fais défiler et choisis <strong>Sur l&apos;écran d&apos;accueil</strong>.
@@ -113,7 +112,7 @@ export function GuideInstallation() {
   if (installer) {
     return (
       <Card>
-        <p className="mb-4 text-[15px]">Gratuit, sans passer par un store, et ça ne prend presque pas de place.</p>
+        <p className="mb-4 text-[15px]">Installe l'appli pour accèder au Be Real, ça ne prend presque pas de place.</p>
         <button
           type="button"
           onClick={installer}
