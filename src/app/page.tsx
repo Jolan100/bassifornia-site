@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Epingle } from "@/components/Epingle";
 import { Card, DemoBadge, DisabledButton, Section } from "@/components/ui";
 import { goodies, menuDuJour, partenaires, programmeDuJour, type MomentRepas } from "@/data/demo";
+import { NOM_BE_REAL, PAGE_BE_REAL } from "@/lib/be-real";
 import { tombolaItem } from "@/lib/navigation";
 
 const iconesRepas: Record<MomentRepas, ReactNode> = {
@@ -48,18 +49,30 @@ export default function Accueil() {
           </h1>
           {/* Slogan à remplir. */}
           <p className="font-deco text-[30px] text-nuit">[Slogan]</p>
-          <div className="mt-[18px] flex w-full gap-2.5">
+          <div className="mt-[18px] grid w-full grid-cols-2 gap-2.5">
             <Link
               href="/defis"
-              className="flex min-h-12 flex-1 items-center justify-center rounded-[14px] bg-nuit font-semibold text-white hover:bg-nuit-700"
+              className="flex min-h-12 items-center justify-center rounded-[14px] bg-nuit font-semibold text-white hover:bg-nuit-700"
             >
               Défis
             </Link>
             <Link
               href={tombolaItem.href}
-              className="flex min-h-12 flex-1 items-center justify-center rounded-[14px] bg-white font-semibold text-nuit hover:bg-ciel"
+              className="flex min-h-12 items-center justify-center rounded-[14px] bg-white font-semibold text-nuit hover:bg-ciel"
             >
               Tombola
+            </Link>
+            <Link
+              href="/jeux"
+              className="flex min-h-12 items-center justify-center rounded-[14px] bg-white font-semibold text-nuit hover:bg-ciel"
+            >
+              Jeux
+            </Link>
+            <Link
+              href={PAGE_BE_REAL}
+              className="flex min-h-12 items-center justify-center rounded-[14px] bg-nuit font-semibold text-white hover:bg-nuit-700"
+            >
+              {NOM_BE_REAL}
             </Link>
           </div>
         </div>

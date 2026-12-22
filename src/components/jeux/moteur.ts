@@ -213,8 +213,10 @@ export abstract class Jeu {
     public record: number,
     /** Appelé à chaque fin de partie avec le score. */
     protected surFin: (score: number) => void,
-    /** Classement du jour utilisé pour estimer la place (démo). */
-    protected classementDuJour: () => number[],
+    /** Scores des autres aujourd'hui (top 10), ou le message à afficher si la partie n'est pas classée. */
+    protected classementDuJour: () => number[] | string,
+    /** Appelé à chaque début de partie. */
+    protected surDebut: () => void,
   ) {}
   abstract get score(): number;
   abstract reinitialiser(): void;
@@ -231,8 +233,10 @@ export abstract class Jeu {
   }
   protected lignePlace() {
     const sc = this.score;
-    const rang = this.classementDuJour().filter((s) => s > sc).length;
-    return sc > 0 && rang < 10 ? `${rang + 1}e du jour : +${POINTS_DU_JOUR[rang]} pts campagne` : "Hors top 10 du jour";
+    const autres = this.classementDuJour();
+    if (typeof autres === "string") return autres;
+    const rang = autres.filter((s) => s > sc).length;
+    return sc > 0 && rang < 10 ? `${rang === 0 ? "1er" : `${rang + 1}e`} du jour : +${POINTS_DU_JOUR[rang]} pts campagne` : "Hors top 10 du jour";
   }
   /** Retourne true si la tape relance une partie. */
   protected relancer() {
@@ -240,6 +244,7 @@ export abstract class Jeu {
     if (this.etat === "fin" && this.fin < 0.5) return true;
     this.reinitialiser();
     this.etat = "jeu";
+    this.surDebut();
     return true;
   }
 }

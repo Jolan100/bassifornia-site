@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DemoBadge } from "@/components/ui";
-import { classementsDemo } from "@/data/jeux";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { type Classements, demarrerPartie, lireClassements, terminerPartie } from "@/lib/actions-jeux";
 import { Galerie } from "./galerie";
 import { Flappy, HAUTEUR, type Jeu, type JeuId, LARGEUR, POINTS_DU_JOUR } from "./moteur";
 
@@ -35,7 +35,7 @@ const REGLES: Record<JeuId, { intro: string; points: string[] }> = {
   },
 };
 
-// Record personnel gardé dans le navigateur, en attendant les scores en base.
+// Record affiché dans le jeu : gardé dans le navigateur, il marche aussi sans compte.
 const lireRecord = (id: JeuId) => {
   try {
     return Number(localStorage.getItem(`record-${id}`)) || 0;
@@ -47,26 +47,18 @@ const ecrireRecord = (id: JeuId, v: number) => {
   try {
     localStorage.setItem(`record-${id}`, String(v));
   } catch {}
-  window.dispatchEvent(new Event("record-truite"));
 };
-const abonner = (f: () => void) => {
-  window.addEventListener("record-truite", f);
-  window.addEventListener("storage", f);
-  return () => {
-    window.removeEventListener("record-truite", f);
-    window.removeEventListener("storage", f);
-  };
-};
-// Instantané sous forme de texte pour rester stable entre deux lectures.
-const instantane = () => `${lireRecord("flappy")}|${lireRecord("galerie")}`;
 
 export function JeuxTruite() {
   const [jeuId, setJeuId] = useState<JeuId>(JEUX[0].id);
   const [periode, setPeriode] = useState<"jour" | "general">("jour");
-  const [recFlappy, recGalerie] = useSyncExternalStore(abonner, instantane, () => "0|0").split("|").map(Number);
-  const records: Record<JeuId, number> = { flappy: recFlappy, galerie: recGalerie };
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const jeuRef = useRef<Jeu | null>(null);
+  // undefined : en cours de chargement. null : indisponible.
+  const [classements, setClassements] = useState<Classements | null>();
+  const [nonEnregistre, setNonEnregistre] = useState(false);
+  // Lu par le jeu pendant qu'il tourne, sans le redémarrer à chaque mise à jour.
+  const classementsRef = useRef<Classements | null>(null);
 
   useEffect(() => {
     const cv = canvasRef.current;
@@ -76,13 +68,41 @@ export function JeuxTruite() {
     const logo = new Image();
     logo.src = "/logo-bassifornia.png";
     const police = getComputedStyle(document.documentElement).getPropertyValue("--font-titre-local").trim() || "Impact, sans-serif";
-    const surFin = (score: number) => {
-      const r = Math.max(lireRecord(jeuId), score);
-      ecrireRecord(jeuId, r);
+    let quitte = false;
+    const recevoir = (c: Classements | null) => {
+      if (quitte) return;
+      classementsRef.current = c;
+      setClassements(c);
     };
-    const jour = () => classementsDemo[jeuId].jour.map((l) => l.score);
+    lireClassements(jeuId).then(recevoir, () => recevoir(null));
+
+    // Les appels partent l'un après l'autre : le début est toujours enregistré avant la fin.
+    const surDebut = () => {
+      setNonEnregistre(false);
+      if (classementsRef.current?.connecte) demarrerPartie(jeuId).catch(() => {});
+    };
+    const surFin = (score: number) => {
+      ecrireRecord(jeuId, Math.max(lireRecord(jeuId), score));
+      if (!classementsRef.current?.connecte || score === 0) return;
+      terminerPartie(jeuId, score).then(
+        (r) => {
+          if (quitte) return;
+          setNonEnregistre(!r.enregistre);
+          // En cas de panne, on garde le dernier classement affiché.
+          if (r.classements) recevoir(r.classements);
+        },
+        () => {
+          if (!quitte) setNonEnregistre(true);
+        },
+      );
+    };
+    const jour = () => {
+      const c = classementsRef.current;
+      if (!c) return "Classement indisponible";
+      return c.connecte ? c.jour.filter((l) => !l.moi).map((l) => l.score) : "Connecte-toi pour être classé";
+    };
     const Classe = jeuId === "galerie" ? Galerie : Flappy;
-    const jeu = new Classe({ logo, policeTitre: police }, lireRecord(jeuId), surFin, jour);
+    const jeu = new Classe({ logo, policeTitre: police }, lireRecord(jeuId), surFin, jour, surDebut);
     jeuRef.current = jeu;
 
     const ajuster = () => {
@@ -118,16 +138,14 @@ export function JeuxTruite() {
     };
     window.addEventListener("keydown", clavier);
     return () => {
+      quitte = true;
       cancelAnimationFrame(id);
       obs.disconnect();
       window.removeEventListener("keydown", clavier);
     };
   }, [jeuId]);
 
-  const record = records[jeuId];
-  let lignes = classementsDemo[jeuId][periode].map((l) => ({ ...l, moi: false }));
-  if (record > 0) lignes.push({ nom: "Toi", score: record, moi: true });
-  lignes = lignes.sort((a, b) => b.score - a.score).slice(0, 7);
+  const lignes = classements?.[periode] ?? [];
   const regles = REGLES[jeuId];
 
   return (
@@ -175,10 +193,7 @@ export function JeuxTruite() {
         </div>
 
         <div className="carte rounded-2xl p-5">
-          <div className="mb-3 flex items-baseline justify-between gap-2">
-            <h3 className="text-2xl text-nuit">Classement</h3>
-            <DemoBadge />
-          </div>
+          <h3 className="mb-3 text-2xl text-nuit">Classement</h3>
           <div className="mb-2 flex gap-2">
             {(["jour", "general"] as const).map((p) => (
               <button
@@ -192,18 +207,42 @@ export function JeuxTruite() {
               </button>
             ))}
           </div>
+          {lignes.length === 0 && (
+            <p className="py-2 text-sm text-nuit">
+              {classements === undefined
+                ? "Chargement…"
+                : classements === null
+                  ? "Le classement n'est pas disponible pour le moment."
+                  : periode === "jour"
+                    ? "Personne n'a encore joué aujourd'hui. À toi la première place !"
+                    : "Personne n'a encore joué. À toi la première place !"}
+            </p>
+          )}
           <ol className="text-sm text-nuit">
-            {lignes.map((l, i) => (
-              <li key={l.nom} className={`flex items-center gap-3 border-b border-nuit/10 py-2 ${l.moi ? "font-bold text-teinte" : ""}`}>
-                <span className="w-5 font-bold">{i + 1}</span>
-                <span className="flex-1">{l.nom}</span>
-                {periode === "jour" && <span className="text-xs text-teinte">+{POINTS_DU_JOUR[i] ?? 0} pts</span>}
+            {lignes.map((l) => (
+              <li key={l.rang} className={`flex items-center gap-3 border-b border-nuit/10 py-2 ${l.moi ? "font-bold text-teinte" : ""}`}>
+                <span className="w-5 font-bold">{l.rang}</span>
+                <span className="min-w-0 flex-1 truncate">{l.moi ? `${l.nom} (toi)` : l.nom}</span>
+                {periode === "jour" && <span className="text-xs text-teinte">+{POINTS_DU_JOUR[l.rang - 1] ?? 0} pts</span>}
                 <span className="font-bold tabular-nums">{l.score.toLocaleString("fr-FR")}</span>
               </li>
             ))}
           </ol>
+          {nonEnregistre && (
+            <p role="alert" className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-800">
+              Ton dernier score n&apos;a pas été enregistré. Vérifie ta connexion et recharge la page.
+            </p>
+          )}
+          {classements && !classements.connecte && (
+            <p className="mt-3 text-sm text-nuit">
+              <Link href="/connexion?suite=/jeux" className="font-semibold text-teinte underline">
+                Connecte-toi
+              </Link>{" "}
+              pour que tes parties comptent dans le classement.
+            </p>
+          )}
           <p className="mt-2 text-xs text-nuit/80">
-            Chaque jour, le top 10 du jour gagne des points pour le classement de campagne. Ton record est gardé sur ton téléphone pour l&apos;instant.
+            Chaque jour, le top 10 du jour gagne des points pour le classement de campagne.
           </p>
         </div>
       </div>
