@@ -113,7 +113,7 @@ export function BoutonNotifs({ clePublique }: { clePublique: string }) {
         {android && OPERA.test(navigator.userAgent) ? (
           <p>
             Ça arrive avec Opera. Ouvre <strong>bassifornia.fr</strong> dans <strong>Chrome</strong> et installe
-            l&apos;appli depuis là. Si tu avais déjà une icône créée avec Opera, supprime-la.
+            l&apos;appli depuis là.
           </p>
         ) : android ? (
           <p>
@@ -139,7 +139,7 @@ export function BoutonNotifs({ clePublique }: { clePublique: string }) {
       <p className="mb-4 text-[15px] leading-snug" role="status">
         {actives
           ? "Les notifs sont activées sur cet appareil."
-          : "Reçois une notif pour les moments à ne pas rater. Tu peux les couper quand tu veux."}
+          : "Reçois une notif pour ne pas manquer le Be Real ! Tu peux les couper quand tu veux."}
       </p>
       <button
         type="button"
