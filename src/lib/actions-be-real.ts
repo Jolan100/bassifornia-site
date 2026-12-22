@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import type { EtatFormulaire } from "@/lib/actions-compte";
-import { DOSSIER_PHOTOS, NOM_BE_REAL, PAGE_BE_REAL, POIDS_MAX } from "@/lib/be-real";
+import { cheminSelfie, DOSSIER_PHOTOS, NOM_BE_REAL, PAGE_BE_REAL, POIDS_MAX } from "@/lib/be-real";
 import { compteConnecte } from "@/lib/compte";
 import { envoyerNotif } from "@/lib/notifs";
 import { creerClientServeur } from "@/lib/supabase/server";
@@ -13,34 +13,44 @@ type Client = NonNullable<Awaited<ReturnType<typeof creerClientServeur>>>;
 const REESSAIE = "Ça n'a pas marché. Vérifie ta connexion et réessaie.";
 const RESERVE = "Réservé aux administrateurs.";
 
-/** Envoie la photo du compte connecté. Les droits sont vérifiés par la base (04_be_real.sql). */
+/** Contenu d'une photo reçue, ou null si ce n'est pas un JPEG de taille correcte. */
+async function lireJpeg(fichier: FormDataEntryValue | null) {
+  if (!(fichier instanceof File) || fichier.size === 0 || fichier.size > POIDS_MAX) return null;
+  const octets = new Uint8Array(await fichier.arrayBuffer());
+  // Un vrai JPEG commence toujours par ces trois octets.
+  return octets[0] === 0xff && octets[1] === 0xd8 && octets[2] === 0xff ? octets : null;
+}
+
+/** Envoie la photo (et le selfie, s'il y en a un) du compte connecté. Les droits sont vérifiés par la base (04_be_real.sql). */
 export async function publierPhoto(lancementId: string, formData: FormData): Promise<EtatFormulaire> {
   const supabase = await creerClientServeur();
   const compte = await compteConnecte();
   if (!supabase || !compte) return { erreur: "Reconnecte-toi pour envoyer ta photo." };
 
-  const photo = formData.get("photo");
-  if (!(photo instanceof File) || photo.size === 0) return { erreur: "Prends d'abord une photo." };
-  if (photo.size > POIDS_MAX) return { erreur: "Cette photo est trop lourde." };
-  const octets = new Uint8Array(await photo.arrayBuffer());
-  // Un vrai JPEG commence toujours par ces trois octets.
-  if (octets[0] !== 0xff || octets[1] !== 0xd8 || octets[2] !== 0xff) {
-    return { erreur: "Ce fichier n'est pas une photo." };
-  }
+  const photo = await lireJpeg(formData.get("photo"));
+  const selfie = formData.has("selfie") ? await lireJpeg(formData.get("selfie")) : undefined;
+  if (!photo || selfie === null) return { erreur: "Photo illisible. Essaie d'en reprendre une." };
 
   const stockage = supabase.storage.from(DOSSIER_PHOTOS);
   const chemin = `${lancementId}/${compte.id}.jpg`;
   // Reste d'un envoi coupé en route, s'il y en a un (sans effet sur une photo déjà publiée).
-  await stockage.remove([chemin]);
-  const { error } = await stockage.upload(chemin, octets, { contentType: "image/jpeg" });
+  const chemins = [chemin, cheminSelfie(chemin)];
+  await stockage.remove(chemins);
+  const envois = await Promise.all(
+    [photo, selfie].map((octets, i) =>
+      octets ? stockage.upload(chemins[i], octets, { contentType: "image/jpeg" }) : { error: null },
+    ),
+  );
+  const error = envois.find((e) => e.error)?.error;
   if (error) {
     console.error("Photo non envoyée :", error.message);
+    await stockage.remove(chemins);
     return { erreur: `${REESSAIE} Si ça continue, recharge la page : ce ${NOM_BE_REAL} est peut-être terminé.` };
   }
 
   const { error: refus } = await supabase.rpc("be_real_publier", { p_lancement: lancementId });
   if (refus) {
-    await stockage.remove([chemin]);
+    await stockage.remove(chemins);
     return { erreur: `Ce ${NOM_BE_REAL} est terminé. Recharge la page.` };
   }
 
@@ -53,7 +63,7 @@ export async function effacerMaPhoto(id: string): Promise<EtatFormulaire> {
   if (!supabase) return { erreur: REESSAIE };
   const { data: chemin, error } = await supabase.rpc("be_real_effacer", { p_photo: id });
   if (error || !chemin) return { erreur: REESSAIE };
-  await effacerFichiers(supabase, [chemin]);
+  await effacerFichiers(supabase, [chemin, cheminSelfie(chemin)]);
   revalidatePath(PAGE_BE_REAL);
 }
 
@@ -72,7 +82,7 @@ export async function modererPhoto(id: string, retirer: boolean): Promise<EtatFo
   // La fonction refuse les comptes qui ne sont pas admin.
   const { data: chemin, error } = await supabase.rpc("be_real_moderer", { p_photo: id, p_retirer: retirer });
   if (error || !chemin) return { erreur: REESSAIE };
-  if (retirer) await effacerFichiers(supabase, [chemin]);
+  if (retirer) await effacerFichiers(supabase, [chemin, cheminSelfie(chemin)]);
   revalidatePath(PAGE_BE_REAL);
 }
 

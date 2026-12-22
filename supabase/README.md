@@ -47,9 +47,13 @@ script : change-les puis relance-le en entier. Le nom affiché est dans
 Au bout de 24 h, la base cache les photos à tout le monde. Les fichiers sont
 effacés du stockage au lancement suivant ou à ta prochaine visite sur **/admin**.
 
+Si `04_be_real.sql` change dans le dépôt, relance-le en entier : il met à jour
+l'existant sans effacer les photos. Supabase affiche un avertissement à cause des
+lignes « drop », c'est normal.
+
 Quota gratuit Supabase : 1 Go stocké, 5 Go téléchargés par mois (plus 5 Go
-servis par son cache). Une photo pèse environ 100 Ko : 100 personnes qui regardent
-100 photos, c'est environ 1 Go. À suivre dans **Organization > Usage**, et à
+servis par son cache). Photo et selfie pèsent au plus 200 Ko à deux, souvent moins :
+100 personnes qui regardent 100 Be Real, c'est entre 1 et 2 Go. À suivre dans **Organization > Usage**, et à
 déplacer vers Cloudflare R2 (téléchargements gratuits) avant la campagne.
 
 ## Les e-mails (Brevo)

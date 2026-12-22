@@ -13,7 +13,7 @@ import { creerClientServeur } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: NOM_BE_REAL,
-  description: "Une notif, 3 minutes, une photo. Poste la tienne pour voir celles des autres.",
+  description: "Une notif, 3 minutes, une photo et un selfie. Poste les tiens pour voir celles des autres.",
 };
 
 const LIEN = "font-semibold text-teinte underline";
