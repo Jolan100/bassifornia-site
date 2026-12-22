@@ -9,7 +9,7 @@ import { creerClientServeur } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "L'appli",
-  description: "Installe BASSIFORNIA sur ton téléphone et active les notifications.",
+  description: "Installe BASSIFORNIA sur ton téléphone et active les notifications pour ne pas manquer le Bassi Real !",
 };
 
 async function Notifs() {
@@ -35,7 +35,7 @@ async function Notifs() {
 export default function Application() {
   return (
     <>
-      <PageHeader title="L'appli" accroche="Bassifornia dans ta poche" />
+      <PageHeader title="L'appli" accroche="Installe-la si tu veux accèder au Be Real !" />
       <Section title="L'installer">
         <GuideInstallation />
       </Section>
