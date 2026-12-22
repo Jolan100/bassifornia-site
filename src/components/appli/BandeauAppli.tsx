@@ -65,7 +65,7 @@ export function BandeauAppli() {
     >
       <Image src="/icones/icone-192.png" alt="" width={44} height={44} className="h-11 w-11 rounded-xl" />
       <p className="min-w-0 flex-1 text-sm leading-snug font-semibold">
-        {installee ? "Active les notifs pour ne rien rater" : "Mets Bassifornia sur ton téléphone"}
+        {installee ? "Active les notifs pour ne pas manquer le Be Real !" : "Mets Bassifornia sur ton téléphone"}
       </p>
       <Link
         href={appliItem.href}
