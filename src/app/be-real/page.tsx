@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { RappelNotifs } from "@/components/appli/RappelNotifs";
 import { Actualiser } from "@/components/be-real/Actualiser";
 import { CartePhoto } from "@/components/be-real/CartePhoto";
 import { Chrono } from "@/components/be-real/Chrono";
@@ -8,7 +9,6 @@ import { EnvoiPhoto } from "@/components/be-real/EnvoiPhoto";
 import { Card, PageHeader, Section } from "@/components/ui";
 import { NOM_BE_REAL, PAGE_BE_REAL, type EtatBeReal, type PhotoBeReal } from "@/lib/be-real";
 import { compteConnecte } from "@/lib/compte";
-import { appliItem } from "@/lib/navigation";
 import { creerClientServeur } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -40,25 +40,18 @@ async function Contenu() {
   const admin = compte.role === "admin";
   if (error || !data) {
     return (
-      <Section className="pb-10">
-        <Card>
-          <p className="font-titre text-2xl">{error ? "Ça arrive bientôt" : "Rien pour le moment"}</p>
-          <p className="mt-1 mb-2 text-[15px] leading-snug">
-            {error ? (
-              `Le ${NOM_BE_REAL} n'est pas encore ouvert.`
-            ) : (
-              <>
-                Reste branché, la notif arrive !{" "}
-                <Link href={appliItem.href} className={LIEN}>
-                  Active les notifs
-                </Link>{" "}
-                pour ne pas la manquer.
-              </>
-            )}
-          </p>
-          <Actualiser />
-        </Card>
-      </Section>
+      <>
+        <Section>
+          <Card>
+            <p className="font-titre text-2xl">{error ? "Ça arrive bientôt" : "Rien pour le moment"}</p>
+            <p className="mt-1 mb-2 text-[15px] leading-snug">
+              {error ? `Le ${NOM_BE_REAL} n'est pas encore ouvert.` : "Reste branché, la notif arrive !"}
+            </p>
+            <Actualiser />
+          </Card>
+        </Section>
+        <RappelNotifs />
+      </>
     );
   }
 
@@ -102,6 +95,8 @@ async function Contenu() {
           </Card>
         </Section>
       )}
+      {/* Sous l'appareil photo, pour ne pas gêner pendant le chrono. */}
+      <RappelNotifs />
       {voitLeFil ? (
         <Section title="Les photos" aside={<Actualiser />} className="pb-10">
           {photos.length > 0 ? (

@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Epingle } from "@/components/Epingle";
-import { DemoBadge, Section } from "@/components/ui";
+import { Card, DemoBadge, DisabledButton, Section } from "@/components/ui";
 import { goodies, menuDuJour, partenaires, programmeDuJour, type MomentRepas } from "@/data/demo";
+import { tombolaItem } from "@/lib/navigation";
 
 const iconesRepas: Record<MomentRepas, ReactNode> = {
   "petit-dej": (
@@ -20,6 +21,13 @@ const iconesRepas: Record<MomentRepas, ReactNode> = {
     </>
   ),
 };
+
+const etapesTombola = [
+  "Connecte-toi à ton compte.",
+  "Clique sur « Participer à la tombola ».",
+  "Confirme ton nom, ton prénom et ta spécialité.",
+  "Télécharge ton ticket numéroté en PDF.",
+];
 
 export default function Accueil() {
   return (
@@ -48,7 +56,7 @@ export default function Accueil() {
               Défis
             </Link>
             <Link
-              href="/tombola"
+              href={tombolaItem.href}
               className="flex min-h-12 flex-1 items-center justify-center rounded-[14px] bg-white font-semibold text-nuit hover:bg-ciel"
             >
               Tombola
@@ -104,6 +112,25 @@ export default function Accueil() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="tombola" title="La tombola">
+        <p className="mb-4 font-medium">Tente ta chance en quelques clics.</p>
+        <Card>
+          <ol className="space-y-3">
+            {etapesTombola.map((e, i) => (
+              <li key={e} className="flex items-start gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-atoll-700 text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5">{e}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6">
+            <DisabledButton>Participation bientôt ouverte</DisabledButton>
+          </div>
+        </Card>
       </Section>
 
       <Section title="Les goodies" aside={<DemoBadge />}>

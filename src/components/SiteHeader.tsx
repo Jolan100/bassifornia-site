@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { appliItem, navItems } from "@/lib/navigation";
+import { navItems } from "@/lib/navigation";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -80,7 +80,7 @@ export function SiteHeader({
       {open && (
         <nav id="menu-mobile" aria-label="Navigation principale" className="border-t border-[#E3EAEE] bg-white xl:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3">
-            {[...navItems, appliItem].map((item) => (
+            {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

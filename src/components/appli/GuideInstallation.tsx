@@ -112,7 +112,7 @@ export function GuideInstallation() {
   if (installer) {
     return (
       <Card>
-        <p className="mb-4 text-[15px]">Installe l'appli pour accèder au Be Real, ça ne prend presque pas de place.</p>
+        <p className="mb-4 text-[15px]">Installe l&apos;appli pour accèder au Be Real, ça ne prend presque pas de place.</p>
         <button
           type="button"
           onClick={installer}

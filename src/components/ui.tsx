@@ -15,19 +15,22 @@ export function PageHeader({ title, accroche, intro }: { title: string; accroche
   );
 }
 
+/** `id` : ancre pour un lien direct (la marge évite que l'en-tête fixe cache le titre). */
 export function Section({
+  id,
   title,
   children,
   aside,
   className = "",
 }: {
+  id?: string;
   title?: string;
   children: ReactNode;
   aside?: ReactNode;
   className?: string;
 }) {
   return (
-    <section className={`mx-auto w-full max-w-3xl px-5 pt-7 pb-1 ${className}`}>
+    <section id={id} className={`mx-auto w-full scroll-mt-[60px] max-w-3xl px-5 pt-7 pb-1 ${className}`}>
       {title && (
         <div className="mb-4 flex items-baseline justify-between gap-2">
           <h2 className="text-[34px] leading-tight tracking-[1px] text-nuit">{title}</h2>
