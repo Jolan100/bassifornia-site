@@ -6,7 +6,7 @@ import { FormProfil } from "@/components/compte/FormProfil";
 import { Card, ComingSoon, PageHeader, Section } from "@/components/ui";
 import { seDeconnecter } from "@/lib/actions-compte";
 import { appliItem } from "@/lib/navigation";
-import { compteConnecte, nomPublic } from "@/lib/compte";
+import { compteConnecte, pageMonPseudo } from "@/lib/compte";
 
 export const metadata: Metadata = { title: "Mon espace" };
 
@@ -14,11 +14,12 @@ async function Contenu({ searchParams }: { searchParams: PageProps<"/espace">["s
   // Le proxy redirige déjà les visiteurs non connectés ; double vérification ici.
   const compte = await compteConnecte();
   if (!compte) redirect("/connexion?suite=/espace");
+  if (compte.aCompleter) redirect(pageMonPseudo("/espace"));
   const { mdp } = await searchParams;
 
   return (
     <>
-      <Section title={`Salut ${compte.prenom} !`}>
+      <Section title={`Salut ${compte.pseudo} !`}>
         {mdp === "ok" && (
           <p role="status" className="mb-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
             Ton mot de passe a bien été changé.
@@ -44,10 +45,8 @@ async function Contenu({ searchParams }: { searchParams: PageProps<"/espace">["s
         <Card>
           <p className="mb-4 text-sm text-slate-700">
             E-mail : <strong className="text-nuit">{compte.email}</strong>
-            <br />
-            Nom affiché dans le classement : <strong className="text-nuit">{nomPublic(compte)}</strong>
           </p>
-          <FormProfil prenom={compte.prenom} nom={compte.nom} />
+          <FormProfil pseudo={compte.pseudo} specialite={compte.specialite} />
         </Card>
       </Section>
 

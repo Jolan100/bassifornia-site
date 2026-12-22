@@ -1,19 +1,19 @@
 "use client";
 
-import { useActionState } from "react";
 import { modifierProfil } from "@/lib/actions-compte";
-import { BoutonEnvoi, Champ, MessageFormulaire } from "./champs";
+import { BoutonEnvoi, ChampsProfil, MessageFormulaire, useFormulaire } from "./champs";
 
-export function FormProfil({ prenom, nom }: { prenom: string; nom: string }) {
-  const [etat, action] = useActionState(modifierProfil, undefined);
+/** `suite` : page à ouvrir une fois le profil enregistré (sinon on reste sur place). */
+export function FormProfil({ pseudo, specialite, suite }: { pseudo: string; specialite: string; suite?: string }) {
+  const { etat, form, enCours } = useFormulaire(modifierProfil);
   return (
-    <form action={action} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Champ id="prenom" label="Prénom" defaultValue={prenom} maxLength={50} required />
-        <Champ id="nom" label="Nom" defaultValue={nom} maxLength={50} required />
-      </div>
+    <form {...form} className="space-y-4">
+      {suite && <input type="hidden" name="suite" value={suite} />}
+      <ChampsProfil pseudo={pseudo} specialite={specialite} />
       <MessageFormulaire etat={etat} />
-      <BoutonEnvoi enCours="Enregistrement…">Enregistrer</BoutonEnvoi>
+      <BoutonEnvoi enCours="Enregistrement…" attente={enCours}>
+        {suite ? "C'est parti" : "Enregistrer"}
+      </BoutonEnvoi>
     </form>
   );
 }

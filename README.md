@@ -47,6 +47,6 @@ Mise en route des notifications : étape 5 de `supabase/README.md`.
 
 1. Authentification et base de données (Supabase).
 2. Défis : envoi de photos/vidéos, modération, classement.
-3. Tombola : tickets PDF.
+3. Tombola : fait (numéro affiché sur le site, voir `supabase/06_tombola.sql`).
 4. Tableau de bord administrateur.
 5. Mise en ligne sur Vercel + nom de domaine.

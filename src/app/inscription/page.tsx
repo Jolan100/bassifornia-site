@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Inscription" };
 export default function Inscription() {
   return (
     <>
-      <PageHeader title="Inscription" intro="N'importe quelle adresse e-mail fait l'affaire." />
+      <PageHeader title="Inscription" intro="Avec ton adresse e-mail INSA." />
       <div className="mx-auto max-w-md px-4 py-8">
         <Card>
           <FormInscription />

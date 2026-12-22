@@ -131,18 +131,18 @@ as $$
   where l.id = public.be_real_en_cours();
 $$;
 
--- 6. Le fil : prénom + initiale seulement, comme dans les classements.
+-- 6. Le fil, avec le pseudo de chacun, comme dans les classements.
 --    Le nombre de signalements n'est donné qu'à l'admin.
 --    (« drop » : nécessaire pour ajouter une colonne au résultat, aucune donnée effacée.)
 drop function if exists public.be_real_fil(uuid);
 create function public.be_real_fil(p_lancement uuid)
 returns table (
-  id uuid, prenom text, initiale text, envoyee_le timestamptz, retard_s int,
+  id uuid, pseudo text, envoyee_le timestamptz, retard_s int,
   a_moi boolean, signalements int, selfie boolean
 )
 language sql stable security definer set search_path = ''
 as $$
-  select p.id, pr.prenom, upper(left(trim(pr.nom), 1)), p.envoyee_le,
+  select p.id, public.nom_public(p.user_id), p.envoyee_le,
          greatest(0, extract(epoch from p.envoyee_le - l.limite_le))::int,
          p.user_id = auth.uid(),
          case when public.est_admin() and not p.gardee
@@ -151,7 +151,6 @@ as $$
          p.selfie
   from public.be_real_photos p
   join public.be_real_lancements l on l.id = p.lancement_id
-  join public.profils pr on pr.id = p.user_id
   where p.lancement_id = p_lancement and public.be_real_visible(p.id)
   order by p.envoyee_le desc;
 $$;

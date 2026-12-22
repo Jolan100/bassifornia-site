@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { RappelNotifs } from "@/components/appli/RappelNotifs";
 import { Actualiser } from "@/components/be-real/Actualiser";
@@ -8,7 +9,7 @@ import { Chrono } from "@/components/be-real/Chrono";
 import { EnvoiPhoto } from "@/components/be-real/EnvoiPhoto";
 import { Card, PageHeader, Section } from "@/components/ui";
 import { NOM_BE_REAL, PAGE_BE_REAL, type EtatBeReal, type PhotoBeReal } from "@/lib/be-real";
-import { compteConnecte } from "@/lib/compte";
+import { compteConnecte, pageMonPseudo } from "@/lib/compte";
 import { creerClientServeur } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -35,6 +36,8 @@ async function Contenu() {
       </Section>
     );
   }
+
+  if (compte.aCompleter) redirect(pageMonPseudo(PAGE_BE_REAL));
 
   const { data, error } = await supabase.rpc("be_real_etat").maybeSingle<EtatBeReal>();
   const admin = compte.role === "admin";

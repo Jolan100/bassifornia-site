@@ -3,19 +3,18 @@
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { compteConnecte } from "@/lib/compte";
+import { destinationSure, DOMAINE_EMAIL, emailInsa, erreurProfil } from "@/lib/profil";
 import { creerClientServeur } from "@/lib/supabase/server";
 
 export type EtatFormulaire = { erreur?: string; succes?: string } | undefined;
 
+const PSEUDO_PRIS = "Ce pseudo est déjà pris. Essaies-en un autre.";
+const PSEUDO_REFUSE = "Ce pseudo contient des caractères refusés. Essaies-en un autre.";
 const PAS_CONFIGURE = "Les comptes ne sont pas encore ouverts (configuration en cours).";
 
 function texte(formData: FormData, cle: string) {
   return String(formData.get(cle) ?? "").trim();
-}
-
-/** N'accepte que les redirections internes au site (« /espace », pas « //pirate.com »). */
-function destinationSure(suite: string | null | undefined, defaut = "/espace") {
-  return suite && suite.startsWith("/") && !suite.startsWith("//") ? suite : defaut;
 }
 
 /** Adresse du site (http://localhost:3000 en local, l'URL Vercel en ligne). */
@@ -61,26 +60,30 @@ export async function sInscrire(_etat: EtatFormulaire, formData: FormData): Prom
   const supabase = await creerClientServeur();
   if (!supabase) return { erreur: PAS_CONFIGURE };
 
-  const prenom = texte(formData, "prenom");
-  const nom = texte(formData, "nom");
+  const pseudo = texte(formData, "pseudo");
+  const specialite = texte(formData, "specialite");
   const email = texte(formData, "email");
   const password = String(formData.get("password") ?? "");
 
-  if (!prenom || !nom) return { erreur: "Renseigne ton prénom et ton nom." };
-  if (prenom.length > 50 || nom.length > 50) return { erreur: "Prénom et nom : 50 caractères maximum." };
-  if (!/^\S+@\S+\.\S+$/.test(email)) return { erreur: "Cette adresse e-mail n'a pas l'air valide." };
+  const invalide = erreurProfil(pseudo, specialite);
+  if (invalide) return { erreur: invalide };
+  if (!emailInsa(email)) return { erreur: `Utilise ton adresse INSA, en @${DOMAINE_EMAIL} (sans « + »).` };
   const erreurMdp = verifierMotDePasse(password, String(formData.get("confirmation") ?? ""));
   if (erreurMdp) return { erreur: erreurMdp };
   if (formData.get("accord") !== "on") {
     return { erreur: "Coche la case pour accepter l'utilisation de tes données." };
   }
 
+  const { data: libre, error: panne } = await supabase.rpc("pseudo_disponible", { p_pseudo: pseudo });
+  if (panne) return { erreur: "L'inscription a échoué. Réessaie dans un instant." };
+  if (!libre) return { erreur: PSEUDO_PRIS };
+
   const { error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       // Le rôle n'est PAS envoyé : la base donne toujours « etudiant ».
-      data: { prenom, nom },
+      data: { pseudo, specialite },
       emailRedirectTo: `${await origineSite()}/auth/confirm?suite=/espace`,
     },
   });
@@ -144,25 +147,48 @@ export async function changerMotDePasse(_etat: EtatFormulaire, formData: FormDat
   redirect("/espace?mdp=ok");
 }
 
+/** Enregistre pseudo et spé. Avec un champ « suite » (page /mon-pseudo), renvoie ensuite vers cette page. */
 export async function modifierProfil(_etat: EtatFormulaire, formData: FormData): Promise<EtatFormulaire> {
   const supabase = await creerClientServeur();
   if (!supabase) return { erreur: PAS_CONFIGURE };
 
   const { data } = await supabase.auth.getClaims();
-  const id = data?.claims?.sub;
-  if (!id) redirect("/connexion");
+  if (!data?.claims?.sub) redirect("/connexion");
 
-  const prenom = texte(formData, "prenom");
-  const nom = texte(formData, "nom");
-  if (!prenom || !nom) return { erreur: "Renseigne ton prénom et ton nom." };
-  if (prenom.length > 50 || nom.length > 50) return { erreur: "50 caractères maximum." };
+  const pseudo = texte(formData, "pseudo");
+  const specialite = texte(formData, "specialite");
+  const invalide = erreurProfil(pseudo, specialite);
+  if (invalide) return { erreur: invalide };
 
-  // RLS + droits de colonne : seul prénom/nom de SON profil peuvent changer.
-  const { error } = await supabase.from("profils").update({ prenom, nom }).eq("id", id);
-  if (error) return { erreur: "Enregistrement impossible. Réessaie." };
+  const { error } = await supabase.rpc("profil_enregistrer", { p_pseudo: pseudo, p_specialite: specialite });
+  if (error) return { erreur: erreurPseudo(error.code) };
 
+  const suite = texte(formData, "suite");
+  if (suite) redirect(destinationSure(suite));
   revalidatePath("/espace");
   return { succes: "C'est enregistré." };
+}
+
+function erreurPseudo(code: string) {
+  if (code === "23505") return PSEUDO_PRIS;
+  if (code === "23514") return PSEUDO_REFUSE;
+  if (code === "P0403") return "Ton pseudo a été changé par un admin : tu ne peux plus le modifier.";
+  return "Enregistrement impossible. Réessaie.";
+}
+
+/** Admin : remplace un pseudo déplacé. La personne ne pourra plus le changer elle-même. */
+export async function remplacerPseudo(_etat: EtatFormulaire, formData: FormData): Promise<EtatFormulaire> {
+  const supabase = await creerClientServeur();
+  const compte = await compteConnecte();
+  if (!supabase || compte?.role !== "admin") return { erreur: "Réservé aux administrateurs." };
+
+  const ancien = texte(formData, "ancien");
+  const nouveau = texte(formData, "nouveau");
+  const { data: trouve, error } = await supabase.rpc("pseudo_remplacer", { p_ancien: ancien, p_nouveau: nouveau });
+  if (error) return { erreur: erreurPseudo(error.code) };
+  if (!trouve) return { erreur: `Personne ne s'appelle « ${ancien} ».` };
+  revalidatePath("/admin");
+  return { succes: `« ${ancien} » s'appelle maintenant « ${nouveau} ».` };
 }
 
 export async function seDeconnecter() {
