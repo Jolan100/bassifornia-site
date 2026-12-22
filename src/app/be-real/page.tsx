@@ -13,7 +13,7 @@ import { creerClientServeur } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: NOM_BE_REAL,
-  description: "Une notif, 3 minutes, une photo et un selfie. Poste les tiens pour voir celles des autres.",
+  description: "Poste les tiens pour voir celles des autres.",
 };
 
 const LIEN = "font-semibold text-teinte underline";
@@ -48,7 +48,7 @@ async function Contenu() {
               `Le ${NOM_BE_REAL} n'est pas encore ouvert.`
             ) : (
               <>
-                La notif peut tomber à tout moment.{" "}
+                Reste branché, la notif arrive !{" "}
                 <Link href={appliItem.href} className={LIEN}>
                   Active les notifs
                 </Link>{" "}
