@@ -40,7 +40,7 @@ export function SiteHeader({
         </Link>
 
         {/* Navigation ordinateur */}
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav aria-label="Navigation principale" className="hidden whitespace-nowrap xl:block">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -60,7 +60,7 @@ export function SiteHeader({
         {/* Bouton menu mobile */}
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ciel text-nuit hover:bg-atoll-100 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ciel text-nuit hover:bg-atoll-100 xl:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -78,7 +78,7 @@ export function SiteHeader({
 
       {/* Menu mobile */}
       {open && (
-        <nav id="menu-mobile" aria-label="Navigation principale" className="border-t border-[#E3EAEE] bg-white lg:hidden">
+        <nav id="menu-mobile" aria-label="Navigation principale" className="border-t border-[#E3EAEE] bg-white xl:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3">
             {[...navItems, appliItem].map((item) => (
               <li key={item.href}>
