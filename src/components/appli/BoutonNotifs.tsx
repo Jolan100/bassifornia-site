@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { enregistrerAppareil, retirerAppareil } from "@/lib/actions-notifs";
-import { useContexte } from "./etat";
+import { OPERA, useContexte } from "./etat";
 
 type Etat = "chargement" | "indisponible" | "bloquees" | "inactives" | "actives";
 
@@ -105,11 +105,31 @@ export function BoutonNotifs({ clePublique }: { clePublique: string }) {
   }
 
   if (etat === "bloquees") {
+    // Affiché seulement après la lecture de l'état : on est forcément dans le navigateur.
+    const android = /Android/.test(navigator.userAgent);
     return (
-      <p className="text-[15px] leading-snug">
-        Tu as bloqué les notifs de BASSIFORNIA. Pour changer d&apos;avis, autorise-les dans les réglages de ton
-        téléphone ou de ton navigateur, puis rouvre cette page.
-      </p>
+      <div className="space-y-2 text-[15px] leading-snug">
+        <p className="font-semibold">Les notifs de bassifornia.fr sont bloquées.</p>
+        {android && OPERA.test(navigator.userAgent) ? (
+          <p>
+            Ça arrive avec Opera. Ouvre <strong>bassifornia.fr</strong> dans <strong>Chrome</strong> et installe
+            l&apos;appli depuis là. Si tu avais déjà une icône créée avec Opera, supprime-la.
+          </p>
+        ) : android ? (
+          <p>
+            Autoriser les notifs du navigateur ne suffit pas, il faut aussi autoriser ce site. Dans Chrome :{" "}
+            <strong>trois points</strong> &gt; <strong>Paramètres</strong> &gt; <strong>Paramètres des sites</strong>{" "}
+            &gt; <strong>Notifications</strong>, puis autorise <strong>bassifornia.fr</strong> et rouvre cette page.
+          </p>
+        ) : contexte === "installee" ? (
+          <p>
+            Ouvre les réglages de ton appareil, puis <strong>Notifications</strong> &gt; <strong>BASSIFORNIA</strong>,
+            autorise-les et rouvre cette page.
+          </p>
+        ) : (
+          <p>Autorise-les dans les réglages de ton navigateur pour ce site, puis recharge cette page.</p>
+        )}
+      </div>
     );
   }
 

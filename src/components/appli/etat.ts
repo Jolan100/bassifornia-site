@@ -6,8 +6,9 @@ import { useSyncExternalStore } from "react";
  * Où le site est-il ouvert ?
  * - installee : lancé depuis l'icône de l'écran d'accueil
  * - integre : navigateur interne d'Instagram, Snapchat, etc. (installation impossible)
+ * - opera : Opera sur Android, où les notifs restent bloquées (constaté le 22 déc. 2026)
  */
-export type Contexte = "inconnu" | "installee" | "integre" | "ios" | "android" | "ordinateur";
+export type Contexte = "inconnu" | "installee" | "integre" | "opera" | "ios" | "android" | "ordinateur";
 
 /** Événement de Chrome / Edge / Samsung Internet, absent des types TypeScript et de Safari. */
 type EvenementInstallation = Event & { prompt: () => Promise<unknown> };
@@ -36,6 +37,9 @@ function sAbonner(f: () => void) {
   };
 }
 
+/** Signature d'Opera dans le nom du navigateur. */
+export const OPERA = /\bOPR\//;
+
 function lireContexte(): Contexte {
   const { userAgent: ua, maxTouchPoints } = navigator;
   if (
@@ -47,7 +51,7 @@ function lireContexte(): Contexte {
   if (/Instagram|FBAN|FBAV|Messenger|Snapchat|TikTok|musical_ly|LinkedInApp/i.test(ua)) return "integre";
   // Un iPad récent se présente comme un Mac, mais avec un écran tactile.
   if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && maxTouchPoints > 1)) return "ios";
-  if (/Android/.test(ua)) return "android";
+  if (/Android/.test(ua)) return OPERA.test(ua) ? "opera" : "android";
   return "ordinateur";
 }
 

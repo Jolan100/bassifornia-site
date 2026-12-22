@@ -98,6 +98,18 @@ export function GuideInstallation() {
     );
   }
 
+  if (contexte === "opera") {
+    return (
+      <Card>
+        <p className="mb-2 font-semibold">Passe par Chrome</p>
+        <p className="mb-4 text-[15px] leading-snug">
+          Tu es sur Opera, où les notifs peuvent rester bloquées. Installe plutôt l&apos;appli avec Chrome :
+        </p>
+        {etapesAndroid}
+      </Card>
+    );
+  }
+
   if (installer) {
     return (
       <Card>
